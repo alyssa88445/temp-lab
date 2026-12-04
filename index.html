@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Temper Lab: Chocolate’s Six Crystals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marble:#ECEBE7; --panel:#FBFAF8; --ink:#2E1A14; --soft:#6E5A52; --line:#D9D3CC;
+  --plum:#6B2D5C; --gold:#B8913A; --vein:rgba(120,110,105,.10);
+  --f2:#A9BBD0; --f3:#86A0BF; --f4:#5E7A9E; --f5:#C9A247; --f6:#8E3F7C; --liq:rgba(92,52,36,.18);
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --marble:#1C1718; --panel:#262021; --ink:#F1E7E1; --soft:#B9A8A0; --line:#3D3436;
+    --plum:#D08BC0; --gold:#D8B663; --vein:rgba(255,255,255,.05); --liq:rgba(230,190,160,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --marble:#1C1718; --panel:#262021; --ink:#F1E7E1; --soft:#B9A8A0; --line:#3D3436;
+  --plum:#D08BC0; --gold:#D8B663; --vein:rgba(255,255,255,.05); --liq:rgba(230,190,160,.16);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.55;
+  background-color:var(--marble);
+  background-image:
+    linear-gradient(115deg,transparent 0 38%,var(--vein) 38.3%,transparent 39% 61%,var(--vein) 61.2%,transparent 61.8%),
+    linear-gradient(160deg,transparent 0 22%,var(--vein) 22.2%,transparent 22.7% 79%,var(--vein) 79.1%,transparent 79.5%);
+  background-attachment:fixed}
+main{max-width:1140px;margin:0 auto;padding:40px 22px 72px}
+.serif{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:36px}
+@media (max-width:820px){header{grid-template-columns:1fr}}
+h1{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:.98;margin:0;letter-spacing:-.01em}
+.lede{color:var(--soft);margin:0;max-width:46ch}
+.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media (max-width:880px){.layout{grid-template-columns:1fr}.stage-col{order:-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px}
+h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;font-size:1.7rem;margin:0 0 4px;line-height:1.15}
+h3{font-size:1rem;font-weight:600;margin:0 0 4px}
+.hint{color:var(--soft);font-size:.92rem;margin:0 0 18px}
+.step{display:grid;grid-template-columns:2.2rem 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:4px}
+.num{font-family:"Bodoni Moda",Georgia,serif;font-size:1.7rem;line-height:1;color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.row label,.row span.lab{font-weight:600}
+.row output{font-variant-numeric:tabular-nums;color:var(--soft)}
+.row output small{opacity:.75}
+.why{font-size:.86rem;color:var(--soft);margin:2px 0 8px}
+input[type=range]{width:100%;accent-color:var(--plum)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;cursor:pointer}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.seg input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}
+.sub{font-size:.88rem;color:var(--soft);margin:0 0 6px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--plum)}
+.predict{border:1px dashed var(--line);border-radius:4px;padding:12px 14px;margin:14px 0 4px}
+.predict p{margin:0 0 8px;font-weight:600}
+.predict .prow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.predict .prow b{font-weight:400;color:var(--soft);font-size:.9rem;min-width:3.6em}
+.predict .seg{margin-bottom:6px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;padding:12px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.primary{width:100%;margin-top:14px;background:var(--plum);border-color:var(--plum);color:#fff;font-size:1.05rem;padding:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:default}
+/* Stage */
+.stage{position:relative}
+.bar-wrap{aspect-ratio:16/10;display:grid;place-items:center}
+#barSvg{width:100%;height:100%;overflow:visible}
+.status{font-variant-numeric:tabular-nums;color:var(--soft);font-size:.92rem;text-align:center;min-height:1.5em;margin:4px 0 12px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.verdict{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.verdict .name{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.1;margin:0 0 6px}
+.verdict p{margin:0 0 8px;max-width:58ch}
+.verdict .meta{font-weight:600}
+.empty{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.stat b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:1.6rem;font-weight:400;line-height:1.1}
+.stat span{color:var(--soft);font-size:.86rem}
+/* Microscope */
+.micro{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
+@media (max-width:760px){.micro{grid-template-columns:1fr}}
+#scope{width:100%;max-width:260px;aspect-ratio:1;display:block;margin:0 auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 12px}
+.tabs button{font:inherit;font-size:.88rem;background:transparent;border:1px solid var(--line);color:var(--soft);padding:5px 11px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.census{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--liq)}
+.census div{transition:width .45s}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:.86rem;color:var(--soft);padding:0;list-style:none}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stage-note{margin:12px 0 0;max-width:60ch}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.form{border-top:3px solid;padding-top:8px}
+.form b{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:1.15rem}
+.form p{margin:2px 0 0;font-size:.86rem;color:var(--soft)}
+.chart-wrap{overflow-x:auto;margin-top:8px}
+#chart{width:100%;min-width:520px;display:block}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media (max-width:820px){.lower{grid-template-columns:1fr}}
+.challenges{list-style:none;padding:0;margin:0}
+.challenges li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.4rem 1fr;gap:8px}
+.challenges li:first-child{border-top:0}
+.challenges .mark{color:var(--line);font-size:1.1rem;line-height:1.3}
+.challenges li.done .mark{color:var(--gold)}
+details{font-size:.88rem;color:var(--soft)}
+summary{cursor:pointer}
+.box{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+@media (max-width:520px){.box{grid-template-columns:repeat(3,1fr)}}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;text-align:center;font-size:.74rem;padding:4px;color:var(--soft);line-height:1.2}
+.cell.found{color:var(--ink)}
+.cell svg{width:58%;height:auto;display:block;margin:0 auto 4px}
+@media (prefers-reduced-motion: reduce){.census div{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chocolate can crystallize six ways. Only one of them snaps.</h1>
+  <p class="lede">The fat in chocolate, cocoa butter, can stack its molecules into six different crystal shapes. Tempering is the trick of heating and cooling it so almost all of it lands in Form V: glossy, crisp, and melting right at body temperature. Run the process yourself, watch the crystals under a microscope, and see what goes wrong when you miss.</p>
+</header>
+
+<div class="layout">
+  <section class="panel" aria-labelledby="proc">
+    <h2 id="proc">Your process</h2>
+    <p class="hint">Dark chocolate. Each step is a temperature you aim for.</p>
+
+    <div class="step"><div class="num">1</div><div>
+      <div class="row"><label for="melt">Melt it to</label><output id="meltOut"></output></div>
+      <p class="why">Erase the crystals already in the chocolate.</p>
+      <input type="range" id="melt" min="90" max="140" step="1" value="120">
+    </div></div>
+
+    <div class="step"><div class="num">2</div><div>
+      <div class="row"><label for="cool">Cool it to</label><output id="coolOut"></output></div>
+      <p class="why">Get new crystals to start forming.</p>
+      <input type="range" id="cool" min="68" max="94" step="1" value="80">
+      <p class="sub" style="margin-top:10px">How you cool it</p>
+      <div class="seg">
+        <label><input type="radio" name="method" value="table" checked><span>Spread on marble</span></label>
+        <label><input type="radio" name="method" value="bowl"><span>Stir in the bowl</span></label>
+        <label><input type="radio" name="method" value="seed"><span>Add chopped tempered chocolate</span></label>
+      </div>
+      <p class="sub">Stirring</p>
+      <div class="seg">
+        <label><input type="radio" name="stir" value="none"><span>None</span></label>
+        <label><input type="radio" name="stir" value="gentle" checked><span>Now and then</span></label>
+        <label><input type="radio" name="stir" value="constant"><span>Constantly</span></label>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="num">3</div><div>
+      <div class="row"><label for="rew">Rewarm it to</label><output id="rewOut"></output></div>
+      <p class="why">Melt the wrong crystals and keep the right ones.</p>
+      <input type="range" id="rew" min="76" max="98" step="1" value="89">
+      <p class="sub" style="margin-top:10px">Before pouring into the mold, wait</p>
+      <div class="seg">
+        <label><input type="radio" name="wait" value="0" checked><span>No time</span></label>
+        <label><input type="radio" name="wait" value="10"><span>10 minutes</span></label>
+        <label><input type="radio" name="wait" value="30"><span>30 minutes</span></label>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="num">4</div><div>
+      <span class="lab" style="font-weight:600">Kitchen conditions</span>
+      <p class="sub" style="margin-top:6px">Store the finished bar</p>
+      <div class="seg">
+        <label><input type="radio" name="store" value="cool" checked><span>Cool pantry, 65°F</span></label>
+        <label><input type="radio" name="store" value="warm"><span>Warm kitchen, 80°F</span></label>
+        <label><input type="radio" name="store" value="fridge"><span>Fridge</span></label>
+      </div>
+      <label class="toggle"><input type="checkbox" id="water"> A wooden spoon drips a little water in</label>
+    </div></div>
+
+    <div class="predict" id="predict" hidden>
+      <p>Predict first: compared to your last bar, this one will be…</p>
+      <div class="prow"><b>Shine</b><div class="seg">
+        <label><input type="radio" name="pg" value="more"><span>Glossier</span></label>
+        <label><input type="radio" name="pg" value="same"><span>About the same</span></label>
+        <label><input type="radio" name="pg" value="less"><span>Duller</span></label>
+      </div></div>
+      <div class="prow"><b>Snap</b><div class="seg">
+        <label><input type="radio" name="ps" value="more"><span>Crisper</span></label>
+        <label><input type="radio" name="ps" value="same"><span>About the same</span></label>
+        <label><input type="radio" name="ps" value="less"><span>Softer</span></label>
+      </div></div>
+    </div>
+
+    <button class="btn primary" id="go">Temper it</button>
+  </section>
+
+  <div class="stage-col">
+    <section class="stage" aria-label="Your chocolate bar">
+      <div class="bar-wrap"><svg id="barSvg" viewBox="0 0 380 240" role="img" aria-label="Chocolate bar"></svg></div>
+      <p class="status" id="status" aria-live="polite">Set your temperatures, then temper.</p>
+      <div class="actions">
+        <button class="btn" id="snapBtn" disabled>Snap it in half</button>
+        <button class="btn" id="ffBtn" disabled>Fast-forward two weeks</button>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite"><p class="empty">Your bar’s verdict shows up here.</p></div>
+    </section>
+  </div>
+</div>
+
+<section class="panel" style="margin-top:28px" aria-labelledby="mic">
+  <h2 id="mic">Under the microscope</h2>
+  <p class="hint">Each dot is a patch of cocoa butter. Faint dots are still liquid; colored ones have crystallized into a form.</p>
+  <div class="micro">
+    <svg id="scope" viewBox="0 0 260 260" role="img" aria-label="Crystal forms in the chocolate"></svg>
+    <div>
+      <div class="tabs" role="group" aria-label="Stage of the process" id="tabs">
+        <button data-s="0" aria-pressed="false">After melting</button>
+        <button data-s="1" aria-pressed="false">After cooling</button>
+        <button data-s="2" aria-pressed="false">After rewarming</button>
+        <button data-s="3" aria-pressed="false">Set bar</button>
+      </div>
+      <div class="census" id="census"></div>
+      <ul class="key">
+        <li><i style="background:var(--f2)"></i>Form II</li>
+        <li><i style="background:var(--f3)"></i>Form III</li>
+        <li><i style="background:var(--f4)"></i>Form IV</li>
+        <li><i style="background:var(--f5)"></i>Form V</li>
+        <li><i style="background:var(--f6)"></i>Form VI</li>
+        <li><i style="background:var(--liq)"></i>Liquid</li>
+      </ul>
+      <p class="stage-note" id="stageNote">Temper a bar to see what happens to the crystals at each step.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">The temperature path</h3>
+  <p class="hint">Dashed lines are where each crystal form melts. Anything below a line can hold that form; heating past it melts that form away.</p>
+  <div class="chart-wrap"><svg id="chart" viewBox="0 0 680 280" role="img" aria-label="Temperature during tempering"></svg></div>
+
+  <div class="forms">
+    <div class="form" style="border-color:var(--f2)"><b>I and II</b><p>Melt below 73°F. Form only in very cold chocolate. Soft and crumbly.</p></div>
+    <div class="form" style="border-color:var(--f3)"><b>III</b><p>Melts at 78°F. Forms when chocolate sets in the fridge. Soft, dull.</p></div>
+    <div class="form" style="border-color:var(--f4)"><b>IV</b><p>Melts at 82°F. Forms fastest at room temperature. Soft, melts in your hand.</p></div>
+    <div class="form" style="border-color:var(--f5)"><b>V</b><p>Melts at 93°F, just under body temperature. Glossy, snaps cleanly. The goal.</p></div>
+    <div class="form" style="border-color:var(--f6)"><b>VI</b><p>Melts at 97°F. Grows slowly over months. Hard, waxy, often with grey bloom.</p></div>
+  </div>
+</section>
+
+<div class="lower">
+  <section class="panel">
+    <h2>Challenges</h2>
+    <p class="hint" id="chCount"></p>
+    <ul class="challenges" id="challenges"></ul>
+  </section>
+  <section class="panel">
+    <h2>Specimen box</h2>
+    <p class="hint" id="boxCount"></p>
+    <div class="box" id="box"></div>
+  </section>
+</div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const toC = f => (f - 32) * 5 / 9;
+const fmt = f => `${f}°F <small>(${Math.round(toC(f))}°C)</small>`;
+["melt","cool","rew"].forEach(id => { const el = $("#" + id); const o = $("#" + id + "Out"); const u = () => o.innerHTML = fmt(el.value); el.addEventListener("input", u); u(); });
+
+const MP = {II:23, III:25.5, IV:27.5, V:33.8, VI:36.2};
+const KIN = {II:2, III:1.5, IV:1.2, V:.6};
+const FORMS = ["II","III","IV","V","VI"];
+
+const OUT = {
+  glossy:{name:"Glossy snap", text:"Well tempered. Nearly all the cocoa butter set as Form V, so the bar is shiny, snaps cleanly, and melts right at body temperature."},
+  almost:{name:"Almost tempered", text:"Mostly Form V, with enough unstable crystals mixed in to leave faint streaks and a softer break."},
+  soft:{name:"Soft and dull", text:"Not enough Form V seeds, so most of the bar set as unstable Forms III and IV. It looks matte and melts on your fingers."},
+  lost:{name:"Lost temper", text:"You had Form V seeds, then rewarmed past 93°F and melted them. Without seeds, the bar set as unstable crystals."},
+  ghost:{name:"Ghost crystals", text:"The chocolate never got hot enough to erase its old crystals. Leftover Form VI seeded the bar, leaving it hard, waxy, and streaky."},
+  thick:{name:"Too thick to pour", text:"So many crystals grew while you waited that the chocolate turned to sludge. It won’t fill the mold and sets dull and lumpy."},
+  seized:{name:"Seized", text:"A few drops of water made the sugar and cocoa particles clump into a stiff, grainy paste. Oddly, adding a lot more water fixes it, but you’ve made ganache."},
+  scorched:{name:"Scorched", text:"Above about 130°F, cocoa solids and sugar start to burn. The chocolate thickens, turns grainy, and tastes bitter."},
+  fatbloom:{name:"Fat bloom", text:"Two weeks later, grey streaks. Unstable crystals slowly rearranged into Form VI, and liquid fat migrated to the surface and crystallized there."},
+  sugarbloom:{name:"Sugar bloom", text:"Two weeks later, a white dusty film. Cold chocolate collected condensation, which dissolved surface sugar. When it dried, the sugar recrystallized on top."}
+};
+const BOX = ["glossy","almost","soft","lost","ghost","thick","seized","scorched","fatbloom","sugarbloom"];
+
+function read(){
+  return {melt:+$("#melt").value, cool:+$("#cool").value, rew:+$("#rew").value, method:val("method"), stir:val("stir"),
+          wait:+val("wait"), store:val("store"), water:$("#water").checked};
+}
+
+function simulate(c){
+  const m = toC(c.melt), co = toC(c.cool), r = toC(c.rew);
+  const empty = () => ({II:0, III:0, IV:0, V:0, VI:0});
+  const s1 = empty();
+  s1.VI = clamp((36.2 - m) / 4, 0, 1) * .35;
+  s1.V = clamp((33.8 - m) / 3, 0, 1) * .2;
+  const ag = {none:.5, gentle:1, constant:1.5}[c.stir] * (c.method === "table" ? 1.3 : 1);
+  const nw = empty(); let tot = 0;
+  ["II","III","IV","V"].forEach(k => { nw[k] = Math.max(0, MP[k] - co) * KIN[k] * .04 * ag; tot += nw[k]; });
+  const cap = .6 - (s1.V + s1.VI);
+  if (tot > cap) FORMS.forEach(k => nw[k] *= cap / tot);
+  const s2 = {II:nw.II, III:nw.III, IV:nw.IV, V:nw.V + s1.V + (c.method === "seed" ? .12 : 0), VI:s1.VI};
+  const s3 = empty();
+  FORMS.forEach(k => { const d = MP[k] - r; s3[k] = d <= 0 ? 0 : d < 1 ? s2[k] * d : s2[k]; });
+  const w = {0:1, 10:1.6, 30:3}[c.wait];
+  s3.V *= w; s3.VI *= w;
+  const thick = FORMS.reduce((a, k) => a + s3[k], 0);
+  const scale3 = thick > .9 ? .9 / thick : 1;
+  FORMS.forEach(k => s3[k] *= scale3);
+  const U = s3.II + s3.III + s3.IV, seed = U + s3.V + s3.VI, L = Math.max(0, 1 - seed);
+  const st = Math.min(1, seed / .15), tp = L * st, un = L * (1 - st);
+  const s4 = {...s3};
+  if (seed > 0){ s4.V += tp * s3.V / seed; s4.VI += tp * s3.VI / seed; s4.IV += tp * U / seed; }
+  if (c.store === "fridge"){ s4.III += un * .5; s4.IV += un * .5; } else s4.IV += un;
+  const Vf = s4.V, VIf = s4.VI, Uf = s4.II + s4.III + s4.IV;
+
+  let key;
+  if (c.water) key = "seized";
+  else if (c.melt > 131) key = "scorched";
+  else if (VIf > .25) key = "ghost";
+  else if (thick > .45) key = "thick";
+  else if (r >= 33.8 && s2.V > .05 && s3.V < .01) key = "lost";
+  else if (Vf >= .8) key = "glossy";
+  else if (Vf >= .55) key = "almost";
+  else key = "soft";
+
+  let gloss = clamp(Math.round(100 * (Vf - .7 * Uf - .6 * VIf) + 10), 0, 100);
+  let snap = clamp(Math.round(100 * (Vf + .6 * VIf + .15 * Uf)), 0, 100);
+  if (key === "thick"){ gloss = Math.min(gloss, 25); }
+  if (key === "seized" || key === "scorched"){ gloss = 5; snap = 10; }
+
+  let later = key;
+  if (key !== "seized" && key !== "scorched"){
+    const risk = Uf + .5 * VIf + (c.store === "warm" ? .45 : 0) + (key === "thick" ? .2 : 0);
+    if (risk > .4) later = "fatbloom";
+    else if (c.store === "fridge") later = "sugarbloom";
+  }
+  const meltFeel = key === "seized" || key === "scorched" ? "grainy" : VIf > .25 ? "waxy" : Uf > .4 ? "in your hand" : "in your mouth";
+  return {...c, stages:[s1, s2, s3, s4], key, later, gloss, snap, meltFeel, Vf, Uf, VIf, thick, ag};
+}
+
+/* ---------- Stage notes ---------- */
+function pct(x){ return Math.round(x * 100) + "%"; }
+function stageNote(r, i){
+  const s = r.stages[i];
+  if (i === 0){
+    if (r.melt > 131) return `At ${r.melt}°F every crystal melts, but the cocoa solids and sugar have started to scorch.`;
+    if (s.VI > .01 || s.V > .01) return `At ${r.melt}°F, Form VI (melts at 97°F) survives. These leftover “ghost” crystals will try to copy themselves later.`;
+    return `At ${r.melt}°F everything is liquid. All the crystals from the factory are gone, so you’re starting fresh.`;
+  }
+  if (i === 1){
+    const formed = ["II","III","IV","V"].filter(k => r.stages[1][k] > .01).map(k => "Form " + k);
+    if (!formed.length) return `At ${r.cool}°F it’s too warm for almost anything to crystallize. Nearly the whole batch is still liquid.`;
+    return `Cooling to ${r.cool}°F starts crystallization: ${formed.join(", ")}.` + (formed.length > 1 ? " Unstable forms grow fastest, which is why you can’t just cool and pour." : " Only Form V can form this warm, but slowly, so very few crystals appear.") + (r.method === "seed" ? " The chopped chocolate you added brought ready-made Form V crystals." : "") + (r.method === "table" ? " Spreading it on cold marble and working it cools it evenly and fast." : "");
+  }
+  if (i === 2){
+    const left = FORMS.filter(k => s[k] > .005);
+    const unstable = ["II","III","IV"].filter(k => s[k] > .005);
+    let t = `Rewarming to ${r.rew}°F melts every form whose melting point is below it.`;
+    if (!left.length) t += " That includes Form V (93°F), so no seed crystals are left.";
+    else if (unstable.length) t += ` It wasn’t warm enough to clear ${unstable.map(k => "Form " + k).join(" and ")}, so those stay as bad seeds.`;
+    else t += " Only Form V" + (s.VI > .005 ? " and the leftover Form VI" : "") + " survive, which is exactly what you want.";
+    if (r.wait) t += ` Waiting ${r.wait} minutes let the crystals keep growing, to ${pct(r.thick)} of the batch.`;
+    return t;
+  }
+  const t = `As it sets in the mold, the remaining liquid copies the crystals already there. The bar ends up ${pct(r.Vf)} Form V.`;
+  if (r.Vf < .55) return t + " There weren’t enough Form V seeds, so most of it crystallized as whatever formed first, mostly unstable Form IV.";
+  return t;
+}
+
+/* ---------- Microscope ---------- */
+const DOTS = (() => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const out = []; let tries = 0;
+  while (out.length < 170 && tries < 5000){
+    tries++;
+    const x = 130 + (rnd() * 2 - 1) * 112, y = 130 + (rnd() * 2 - 1) * 112;
+    if ((x - 130) ** 2 + (y - 130) ** 2 > 110 ** 2) continue;
+    if (out.some(d => (d.x - x) ** 2 + (d.y - y) ** 2 < 15 ** 2)) continue;
+    out.push({x, y, u:rnd(), rot:rnd() * 60});
+  }
+  return out.sort((a, b) => a.u - b.u);
+})();
+const COL = {II:"var(--f2)", III:"var(--f3)", IV:"var(--f4)", V:"var(--f5)", VI:"var(--f6)"};
+function hex(x, y, r, rot){
+  let p = ""; for (let k = 0; k < 6; k++){ const a = (rot + k * 60) * Math.PI / 180; p += (k ? "L" : "M") + (x + r * Math.cos(a)).toFixed(1) + "," + (y + r * Math.sin(a)).toFixed(1); }
+  return p + "Z";
+}
+function drawScope(s){
+  let out = `<circle cx="130" cy="130" r="126" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+             <circle cx="130" cy="130" r="118" fill="none" stroke="var(--line)"/>`;
+  const order = ["V","VI","IV","III","II"];
+  const n = DOTS.length;
+  const cuts = []; let acc = 0;
+  order.forEach(k => { acc += s ? s[k] : 0; cuts.push([k, acc]); });
+  DOTS.forEach((d, i) => {
+    const q = (i + .5) / n;
+    const hit = cuts.find(([k, c]) => q < c);
+    out += hit ? `<path d="${hex(d.x, d.y, 6.5, d.rot)}" fill="${COL[hit[0]]}"/>`
+               : `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="3.5" fill="var(--liq)"/>`;
+  });
+  $("#scope").innerHTML = out;
+  const segs = order.map(k => `<div style="width:${(s ? s[k] : 0) * 100}%;background:${COL[k]}" title="Form ${k}"></div>`).join("");
+  $("#census").innerHTML = segs;
+}
+let current = null, shownStage = 3;
+function setStage(i){
+  shownStage = i;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.s === i)));
+  if (!current) return;
+  drawScope(current.stages[i]);
+  $("#stageNote").textContent = stageNote(current, i);
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => current && setStage(+b.dataset.s));
+
+/* ---------- Chart ---------- */
+const CW = 680, CH = 280, L = 44, R = 150, T = 16, B = 34;
+function path(r){
+  const fast = r.method === "table" ? 4 : 6;
+  const pts = [[0, 70], [4, r.melt], [5, r.melt], [5 + fast, r.cool], [6 + fast, r.cool], [8 + fast, r.rew], [8 + fast + r.wait, r.rew]];
+  const t0 = 8 + fast + r.wait, endT = r.store === "fridge" ? 40 : r.store === "warm" ? 80 : 65;
+  for (let k = 1; k <= 12; k++) pts.push([t0 + k, endT + (r.rew - endT) * Math.exp(-k / 3)]);
+  return {pts, marks:[5, 6 + fast, 8 + fast + r.wait, t0 + 12]};
+}
+function drawChart(r, upto){
+  const P = r ? path(r) : null;
+  const tmax = P ? P.pts[P.pts.length - 1][0] : 30;
+  const X = t => L + (CW - L - R) * t / tmax, Y = v => T + (CH - T - B) * (1 - (v - 35) / (145 - 35));
+  let s = "";
+  s += `<rect x="${L}" y="${Y(91)}" width="${CW - L - R}" height="${Y(87.5) - Y(91)}" fill="var(--f5)" opacity=".18"/>`;
+  const labs = [];
+  [[73.4,"II"],[77.9,"III"],[81.5,"IV"],[92.8,"V"],[97.2,"VI"]].forEach(([v, k]) => {
+    s += `<line x1="${L}" x2="${CW - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL[k]}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+    labs.push({y:Y(v) + 4, t:`Form ${k} melts ${Math.round(v)}°`, c:"var(--soft)"});
+  });
+  labs.push({y:Y(89) + 4, t:"Working range 88–90°", c:"var(--gold)"});
+  s += `<line x1="${L}" x2="${CW - R}" y1="${Y(131)}" y2="${Y(131)}" stroke="var(--plum)" stroke-dasharray="2 4"/>`;
+  labs.push({y:Y(131) + 4, t:"Scorching 131°", c:"var(--soft)"});
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 13) labs[i].y = labs[i - 1].y + 13;
+  labs.forEach(l => s += `<text x="${CW - R + 8}" y="${l.y}" font-size="11" fill="${l.c}">${l.t}</text>`);
+  [60, 80, 100, 120, 140].forEach(v => s += `<text x="${L - 8}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="var(--soft)">${v}°</text>`);
+  const step = tmax > 40 ? 10 : 5;
+  for (let t = 0; t <= tmax; t += step) s += `<text x="${X(t)}" y="${CH - 12}" font-size="11" text-anchor="middle" fill="var(--soft)">${t} min</text>`;
+  s += `<line x1="${L}" x2="${CW - R}" y1="${CH - B}" y2="${CH - B}" stroke="var(--line)"/>`;
+  if (P){
+    const tEnd = upto * tmax;
+    let d = ""; let last = P.pts[0];
+    for (let i = 0; i < P.pts.length; i++){
+      const p = P.pts[i];
+      if (p[0] <= tEnd){ d += (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); last = p; }
+      else { const q = P.pts[i - 1], f = (tEnd - q[0]) / (p[0] - q[0]); const v = q[1] + (p[1] - q[1]) * f; d += "L" + X(tEnd).toFixed(1) + "," + Y(v).toFixed(1); break; }
+    }
+    s += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const labels = ["Melted", "Cooled", "Rewarmed", "Set"];
+    P.marks.forEach((t, i) => { if (t <= tEnd + .01){ s += `<circle cx="${X(t)}" cy="${Y(P.pts.find(p => p[0] >= t)[1])}" r="4" fill="var(--plum)"/>`; } });
+  }
+  $("#chart").innerHTML = s;
+  return P;
+}
+
+/* ---------- Bar ---------- */
+function barLook(r, later){
+  const k = later ? r.later : r.key;
+  const base = {glossy:"#3A1E14", almost:"#45261A", soft:"#5E4033", lost:"#5E4033", ghost:"#4E3227", thick:"#4A2C20", seized:"#5A3A2A", scorched:"#3E2A22", fatbloom:"#5A4136", sugarbloom:"#4A2E22"}[k];
+  return {k, base, gloss: later && k !== r.key ? Math.min(r.gloss, 10) : r.gloss};
+}
+function drawBar(r, opts = {}){
+  const {state = "bar", later = false, snap = 0} = opts;
+  const svg = $("#barSvg");
+  if (state === "empty"){ svg.innerHTML = moldOnly(); return; }
+  if (state === "liquid"){ svg.innerHTML = moldOnly() + `<rect x="62" y="52" width="256" height="136" rx="6" fill="#4A2A1E" opacity="${opts.fill || 1}"/>`; return; }
+  const look = barLook(r, later);
+  const gid = "g" + Math.random().toString(36).slice(2, 7);
+  let defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#fff" stop-opacity="${(look.gloss / 100 * .42).toFixed(2)}"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  if (look.k === "seized" || look.k === "scorched"){
+    let blob = `<path d="M70,150 C60,110 95,70 150,78 C190,60 250,70 290,96 C330,120 318,170 270,182 C220,196 150,192 110,184 C80,178 74,166 70,150Z" fill="${look.base}"/>`;
+    for (let i = 0; i < 70; i++){ const x = 85 + (i * 53 % 220), y = 90 + (i * 37 % 88); blob += `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="${look.k === "scorched" ? "#20140F" : "#7A5644"}" opacity=".7"/>`; }
+    svg.innerHTML = defs + `<ellipse cx="190" cy="196" rx="140" ry="10" fill="#000" opacity=".12"/>` + blob;
+    return;
+  }
+  const half = (cols, dx) => {
+    let g = "";
+    const x0 = 60 + cols[0] * 66;
+    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="${look.base}"/>`;
+    cols.forEach(cIdx => { for (let row = 0; row < 3; row++){
+      const x = 66 + cIdx * 66, y = 56 + row * 44;
+      g += `<rect x="${x}" y="${y}" width="54" height="36" rx="4" fill="${look.base}" stroke="rgba(255,255,255,${(.06 + look.gloss / 100 * .14).toFixed(2)})" stroke-width="1.5"/>`;
+      g += `<rect x="${x + 4}" y="${y + 4}" width="46" height="28" rx="3" fill="rgba(0,0,0,.12)"/>`;
+    }});
+    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="url(#${gid})"/>`;
+    if (look.k === "fatbloom" || look.k === "almost" || look.k === "ghost"){
+      const op = look.k === "fatbloom" ? .55 : look.k === "ghost" ? .35 : .18;
+      for (let i = 0; i < 7; i++){ const y = 62 + i * 18; g += `<path d="M${x0 + 4},${y} C${x0 + 40},${y - 10} ${x0 + 80},${y + 12} ${x0 + cols.length * 66 - 4},${y - 4}" stroke="#C9C2BC" stroke-width="${2 + (i % 2) * 2}" fill="none" opacity="${op}" stroke-linecap="round"/>`; }
+    }
+    if (look.k === "sugarbloom"){
+      for (let i = 0; i < 90; i++){ const x = x0 + 6 + (i * 29 % (cols.length * 66 - 12)), y = 56 + (i * 41 % 128); g += `<circle cx="${x}" cy="${y}" r="${.8 + (i % 3) * .5}" fill="#F4F0EC" opacity=".7"/>`; }
+    }
+    if (look.k === "soft" || look.k === "lost") g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="#BFB3AA" opacity=".12"/>`;
+    return g;
+  };
+  let left = half([0, 1]), right = half([2, 3]);
+  let tl = "", tr = "", label = "";
+  if (snap){
+    if (r.snap >= 60){ tl = `rotate(${-8 * snap} 192 190) translate(${-14 * snap},0)`; tr = `rotate(${8 * snap} 192 190) translate(${14 * snap},0)`; label = snap > .6 ? `<text x="190" y="30" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="26" font-style="italic" fill="var(--ink)">snap.</text>` : ""; }
+    else { tl = `rotate(${8 * snap} 192 190)`; tr = `rotate(${-8 * snap} 192 190)`; label = snap > .6 ? `<text x="190" y="30" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="22" font-style="italic" fill="var(--soft)">it bends instead…</text>` : ""; }
+  }
+  svg.innerHTML = defs + `<ellipse cx="190" cy="200" rx="150" ry="9" fill="#000" opacity=".12"/>` + `<g transform="${tl}">${left}</g><g transform="${tr}">${right}</g>` + label;
+}
+function moldOnly(){
+  let s = `<rect x="56" y="46" width="268" height="148" rx="8" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  return s;
+}
+
+/* ---------- Challenges & box ---------- */
+const CH_ = [
+  {id:"temper", name:"Temper it perfectly", test:(r) => r.key === "glossy", hint:"Melt fully, cool into the zone where Form V can form, then rewarm just enough to clear everything below it."},
+  {id:"shortcut", name:"Shortcut: temper by seeding without cooling below 86°F", test:(r) => r.method === "seed" && r.cool >= 86 && r.key === "glossy", hint:"If you add crystals that are already Form V, do you still need to cool deeply to make new ones?"},
+  {id:"lost", name:"Lose your temper", test:(r) => r.key === "lost", hint:"Form V melts at 93°F."},
+  {id:"ghost", name:"Wake the ghost crystals", test:(r) => r.key === "ghost", hint:"What happens if the first melt doesn’t erase everything?"},
+  {id:"bloom", name:"Make a bar bloom on purpose", test:(r, later) => later && r.later === "fatbloom", hint:"Bloom shows up over time. Try storage, and then fast-forward."},
+  {id:"predict", name:"Change one thing and predict both right", test:(r) => r.predCorrect === 2 && r.changes === 1, hint:"Temper once, change one setting, make both predictions, then temper again."}
+];
+let found = new Set(), done = new Set();
+try { found = new Set(JSON.parse(localStorage.getItem("temperBox") || "[]")); done = new Set(JSON.parse(localStorage.getItem("temperCh") || "[]")); } catch(e){}
+function save(){ try { localStorage.setItem("temperBox", JSON.stringify([...found])); localStorage.setItem("temperCh", JSON.stringify([...done])); } catch(e){} }
+function miniBar(k){
+  const base = {glossy:"#3A1E14", almost:"#45261A", soft:"#5E4033", lost:"#5E4033", ghost:"#4E3227", thick:"#4A2C20", seized:"#5A3A2A", scorched:"#3E2A22", fatbloom:"#5A4136", sugarbloom:"#4A2E22"}[k];
+  if (k === "seized" || k === "scorched") return `<svg viewBox="0 0 60 40"><path d="M8,26 C4,12 18,6 30,9 C44,4 56,12 54,24 C52,34 30,36 16,34 C10,33 9,30 8,26Z" fill="${base}"/></svg>`;
+  let extra = k === "fatbloom" ? `<path d="M6,14 C20,8 36,20 54,12 M6,26 C22,20 38,32 54,24" stroke="#C9C2BC" stroke-width="2.5" fill="none" opacity=".6"/>` :
+              k === "sugarbloom" ? Array.from({length:18}, (_, i) => `<circle cx="${8 + (i * 13 % 44)}" cy="${8 + (i * 7 % 24)}" r="1" fill="#F4F0EC"/>`).join("") :
+              k === "glossy" ? `<path d="M14,6 L30,6 L18,34 L4,34Z" fill="#fff" opacity=".22"/>` : "";
+  return `<svg viewBox="0 0 60 40"><rect x="3" y="4" width="54" height="32" rx="3" fill="${base}"/>${extra}</svg>`;
+}
+function renderSide(){
+  $("#challenges").innerHTML = CH_.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><span class="mark" aria-hidden="true">${done.has(c.id) ? "✦" : "○"}</span><div><b>${c.name}</b>${done.has(c.id) ? "" : `<details><summary>Hint</summary>${c.hint}</details>`}</div></li>`).join("");
+  $("#chCount").textContent = `${done.size} of ${CH_.length} complete`;
+  $("#box").innerHTML = BOX.map(k => `<div class="cell ${found.has(k) ? "found" : ""}">${found.has(k) ? miniBar(k) + OUT[k].name : "?"}</div>`).join("");
+  $("#boxCount").textContent = `${found.size} of ${BOX.length} specimens collected`;
+}
+
+/* ---------- Verdict ---------- */
+function verdict(r, extra){
+  const o = OUT[r.key];
+  $("#verdict").innerHTML = `<p class="name">${o.name}${extra.isNew ? " <span style=\"font-size:.55em;color:var(--gold)\">new specimen</span>" : ""}</p><p>${o.text}</p>
+    ${extra.pred ? `<p class="meta">${extra.pred}</p>` : ""}${extra.ch.length ? `<p class="meta">Challenge complete: ${extra.ch.join(", ")}</p>` : ""}
+    <div class="stats"><div class="stat"><b>${r.gloss}</b><span>shine, out of 100</span></div><div class="stat"><b>${r.snap}</b><span>snap, out of 100</span></div><div class="stat"><b>${r.meltFeel}</b><span>where it melts</span></div></div>`;
+}
+
+/* ---------- Run ---------- */
+let last = null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#go").onclick = () => {
+  const c = read(); const r = simulate(c);
+  r.changes = last ? ["melt","cool","rew","method","stir","wait","store","water"].filter(k => c[k] !== last[k]).length : 0;
+  r.predCorrect = 0; let pred = "";
+  const pg = val("pg"), ps = val("ps");
+  if (last && (pg || ps)){
+    const cmp = (a, b, th) => Math.abs(a - b) < th ? "same" : a > b ? "more" : "less";
+    const words = {more:["glossier","crisper"], same:["about the same","about the same"], less:["duller","softer"]};
+    const parts = [];
+    if (pg){ const a = cmp(r.gloss, last.gloss, 6); const ok = a === pg; r.predCorrect += ok; parts.push(`shine ${ok ? "✓" : `✗ (it came out ${words[a][0]})`}`); }
+    if (ps){ const a = cmp(r.snap, last.snap, 6); const ok = a === ps; r.predCorrect += ok; parts.push(`snap ${ok ? "✓" : `✗ (it came out ${words[a][1]})`}`); }
+    pred = "Your predictions: " + parts.join(", ") + ".";
+  }
+  current = r;
+  ["#go","#snapBtn","#ffBtn"].forEach(s => $(s).disabled = true);
+  $("#verdict").innerHTML = `<p class="empty">Tempering…</p>`;
+  if (matchMedia("(max-width: 880px)").matches) document.querySelector(".stage").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  const dur = reduce ? 1 : 6000, t0 = performance.now();
+  const P = path(r), tmax = P.pts[P.pts.length - 1][0];
+  const fr = P.marks.map(t => t / tmax);
+  const labels = ["Melting", "Cooling", "Rewarming", "Setting in the mold"];
+  function frame(now){
+    const p = clamp((now - t0) / dur, 0, 1);
+    drawChart(r, p);
+    const stage = fr.findIndex(f => p < f);
+    const si = stage < 0 ? 3 : stage;
+    const shown = Math.max(0, si - 1);
+    if (shown !== shownStage || p === 1) setStage(p === 1 ? 3 : shown);
+    $("#status").textContent = p < 1 ? labels[si] + "…" : "Done. Try snapping it.";
+    if (p < 1) drawBar(r, {state:"liquid", fill:p < fr[2] ? .35 : clamp((p - fr[2]) / (fr[3] - fr[2]) * 1.4, .35, 1)});
+    if (p < 1){ requestAnimationFrame(frame); return; }
+    drawBar(r, {});
+    const isNew = !found.has(r.key); found.add(r.key);
+    const ch = []; CH_.forEach(cc => { if (!done.has(cc.id) && cc.test(r, false)){ done.add(cc.id); ch.push(cc.name); } });
+    verdict(r, {isNew, pred, ch});
+    save(); renderSide();
+    ["#go","#snapBtn","#ffBtn"].forEach(s => $(s).disabled = false);
+    $("#go").textContent = "Temper another batch";
+    last = r; r.isLater = false;
+    $("#predict").hidden = false;
+    document.querySelectorAll('input[name="pg"],input[name="ps"]').forEach(x => x.checked = false);
+  }
+  requestAnimationFrame(frame);
+};
+
+$("#snapBtn").onclick = () => {
+  if (!current) return;
+  const r = current, t0 = performance.now(), dur = reduce ? 1 : 700;
+  (function f(now){ const p = clamp((now - t0) / dur, 0, 1); drawBar(r, {later:r.isLater, snap:1 - Math.pow(1 - p, 3)}); if (p < 1) requestAnimationFrame(f); })(t0);
+  $("#status").textContent = r.snap >= 60 ? "A clean, sharp break: tightly packed Form V crystals." : "No snap. Loosely packed unstable crystals bend instead of breaking.";
+};
+$("#ffBtn").onclick = () => {
+  if (!current) return;
+  const r = current; r.isLater = true;
+  drawBar(r, {later:true});
+  const k = r.later;
+  const isNew = !found.has(k); found.add(k);
+  const ch = []; CH_.forEach(cc => { if (!done.has(cc.id) && cc.test(r, true)){ done.add(cc.id); ch.push(cc.name); } });
+  save(); renderSide();
+  let msg;
+  if (k === r.key) msg = r.key === "glossy" ? "Two weeks later: still glossy. Form V is stable enough to last for months in a cool, dry place." : "Two weeks later: about the same.";
+  else msg = OUT[k].name + ". " + OUT[k].text;
+  $("#status").textContent = "Two weeks later";
+  const add = `<p class="meta" style="margin-top:14px">${msg}${isNew ? " (new specimen)" : ""}</p>${ch.length ? `<p class="meta">Challenge complete: ${ch.join(", ")}</p>` : ""}`;
+  $("#verdict").insertAdjacentHTML("beforeend", add);
+  $("#ffBtn").disabled = true;
+};
+
+drawBar(null, {state:"empty"}); drawChart(null, 0); drawScope(null); renderSide(); setStage(0);
+</script>
+</body>
+</html>
