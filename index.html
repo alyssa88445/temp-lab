@@ -3,133 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Temper Lab: Chocolate’s Six Crystals</title>
+<title>The Temper Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --marble:#ECEBE7; --panel:#FBFAF8; --ink:#2E1A14; --soft:#6E5A52; --line:#D9D3CC;
-  --plum:#6B2D5C; --gold:#B8913A; --vein:rgba(120,110,105,.10);
-  --f2:#A9BBD0; --f3:#86A0BF; --f4:#5E7A9E; --f5:#C9A247; --f6:#8E3F7C; --liq:rgba(92,52,36,.18);
+  --bg:#F6F1EE; --bg2:#EDE4DF; --panel:#FFFFFF; --ink:#2B1E26; --soft:#74656B; --line:#E6DCD6; --blue:#8C6B7F;
+  --plum:#7A2E46; --gold:#C4923A; --mint:#EEDFD6; --lav:#C9B6F2; --spr1:#D4A24C; --spr2:#C98B9E; --spr3:#C9A8B8; --spr4:#E3C9A6;
+  --f2:#BFD7F2; --f3:#9CC0EA; --f4:#7FA3D9; --f5:#F5B83D; --f6:#B78AD9; --liq:rgba(120,70,55,.16);
+  --shadow:0 6px 0 rgba(43,30,38,.07);
   color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --marble:#1C1718; --panel:#262021; --ink:#F1E7E1; --soft:#B9A8A0; --line:#3D3436;
-    --plum:#D08BC0; --gold:#D8B663; --vein:rgba(255,255,255,.05); --liq:rgba(230,190,160,.16);
+    --bg:#1E1A1B; --bg2:#252021; --panel:#2A2425; --ink:#F4EEEC; --soft:#C2B5B4; --line:#433A3B; --blue:#CBA6BA;
+    --plum:#D88CA6; --gold:#FFC24D; --liq:rgba(255,210,190,.14); --shadow:0 6px 0 rgba(0,0,0,.28);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --marble:#1C1718; --panel:#262021; --ink:#F1E7E1; --soft:#B9A8A0; --line:#3D3436;
-  --plum:#D08BC0; --gold:#D8B663; --vein:rgba(255,255,255,.05); --liq:rgba(230,190,160,.16);
+  --bg:#1E1A1B; --bg2:#252021; --panel:#2A2425; --ink:#F4EEEC; --soft:#C2B5B4; --line:#433A3B; --blue:#CBA6BA;
+  --plum:#D88CA6; --gold:#FFC24D; --liq:rgba(255,210,190,.14); --shadow:0 6px 0 rgba(0,0,0,.28);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.55;
-  background-color:var(--marble);
+body{margin:0;color:var(--ink);font-family:Nunito,"Avenir Next",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.55;background:var(--bg);
   background-image:
-    linear-gradient(115deg,transparent 0 38%,var(--vein) 38.3%,transparent 39% 61%,var(--vein) 61.2%,transparent 61.8%),
-    linear-gradient(160deg,transparent 0 22%,var(--vein) 22.2%,transparent 22.7% 79%,var(--vein) 79.1%,transparent 79.5%);
-  background-attachment:fixed}
-main{max-width:1140px;margin:0 auto;padding:40px 22px 72px}
-.serif{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif}
-header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:36px}
+   radial-gradient(ellipse 4px 2px at 30px 30px, var(--spr1) 98%, transparent),
+   radial-gradient(ellipse 2px 4px at 110px 80px, var(--spr2) 98%, transparent),
+   radial-gradient(ellipse 4px 2px at 60px 150px, var(--spr3) 98%, transparent),
+   radial-gradient(ellipse 2px 4px at 160px 20px, var(--spr4) 98%, transparent);
+  background-size:190px 190px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{background-blend-mode:normal}}
+main{max-width:1140px;margin:0 auto;padding:36px 20px 72px}
+.serif,h1,h2,.num,.verdict .name,.stat b,.form b{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
+header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:30px}
 @media (max-width:820px){header{grid-template-columns:1fr}}
-h1{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:.98;margin:0;letter-spacing:-.01em}
-.lede{color:var(--soft);margin:0;max-width:46ch}
-.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+h1{font-weight:700;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.02;margin:0;letter-spacing:-.01em;color:var(--ink)}
+h1 .wob{display:inline-block;color:var(--plum);transform:rotate(-3deg)}
+.hello{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.coco{width:120px;height:auto;display:block}
+@media (max-width:820px){.hello{grid-template-columns:84px 1fr}.coco{width:84px}}
+.lede{color:var(--soft);margin:0;max-width:46ch;background:var(--panel);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);position:relative}
+.lede::after{content:"";position:absolute;left:-10px;top:28px;border:10px solid transparent;border-right-color:var(--panel);border-left:0}
+@media (max-width:820px){.lede::after{display:none}}
+.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
 @media (max-width:880px){.layout{grid-template-columns:1fr}.stage-col{order:-1}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px}
-h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;font-size:1.7rem;margin:0 0 4px;line-height:1.15}
-h3{font-size:1rem;font-weight:600;margin:0 0 4px}
-.hint{color:var(--soft);font-size:.92rem;margin:0 0 18px}
-.step{display:grid;grid-template-columns:2.2rem 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.panel{background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+h2{font-weight:600;font-size:1.6rem;margin:0 0 4px;line-height:1.15}
+h3{font-family:Fredoka,system-ui,sans-serif;font-size:1.1rem;font-weight:600;margin:0 0 4px}
+.hint{color:var(--soft);font-size:.93rem;margin:0 0 16px}
+.step{display:grid;grid-template-columns:2.4rem 1fr;gap:12px;padding:14px 0;border-top:2px dotted var(--line)}
 .step:first-of-type{border-top:0;padding-top:4px}
-.num{font-family:"Bodoni Moda",Georgia,serif;font-size:1.7rem;line-height:1;color:var(--gold)}
+.num{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--bg);color:var(--blue);font-weight:700;font-size:1.15rem}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.row label,.row span.lab{font-weight:600}
-.row output{font-variant-numeric:tabular-nums;color:var(--soft)}
-.row output small{opacity:.75}
-.why{font-size:.86rem;color:var(--soft);margin:2px 0 8px}
-input[type=range]{width:100%;accent-color:var(--plum)}
+.row label,.row span.lab{font-weight:700}
+.row output{font-variant-numeric:tabular-nums;color:var(--plum);font-weight:700}
+.row output small{opacity:.7;font-weight:600}
+.why{font-size:.87rem;color:var(--soft);margin:2px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;background:var(--bg);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--plum);border:4px solid var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.15);cursor:grab;transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--plum);border:4px solid var(--panel);cursor:grab}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .seg label{position:relative}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.seg span{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;cursor:pointer}
-.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--panel)}
-.seg input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}
-.sub{font-size:.88rem;color:var(--soft);margin:0 0 6px}
+.seg span{display:block;padding:7px 13px;border:2px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .12s}
+.seg label:hover span{transform:translateY(-1px)}
+.seg input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sub{font-size:.88rem;color:var(--soft);margin:0 0 6px;font-weight:600}
 .toggle{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
-.toggle input{width:18px;height:18px;accent-color:var(--plum)}
-.predict{border:1px dashed var(--line);border-radius:4px;padding:12px 14px;margin:14px 0 4px}
-.predict p{margin:0 0 8px;font-weight:600}
+.toggle input{width:20px;height:20px;accent-color:var(--plum)}
+.predict{background:var(--bg);border-radius:20px;padding:12px 14px;margin:14px 0 4px}
+.predict p{margin:0 0 8px;font-weight:700}
 .predict .prow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.predict .prow b{font-weight:400;color:var(--soft);font-size:.9rem;min-width:3.6em}
-.predict .seg{margin-bottom:6px}
-.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;padding:12px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
-.btn.primary{width:100%;margin-top:14px;background:var(--plum);border-color:var(--plum);color:#fff;font-size:1.05rem;padding:14px}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn:disabled{opacity:.5;cursor:default}
-/* Stage */
-.stage{position:relative}
-.bar-wrap{aspect-ratio:16/10;display:grid;place-items:center}
+.predict .prow b{font-weight:600;color:var(--soft);font-size:.9rem;min-width:3.6em}
+.predict .seg span{background:var(--panel)}
+.btn{font:inherit;font-family:Fredoka,system-ui,sans-serif;font-weight:600;cursor:pointer;border-radius:999px;padding:11px 20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .1s, box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{width:100%;margin-top:16px;background:var(--plum);border-color:var(--ink);color:var(--panel);font-size:1.2rem;padding:14px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:0 4px 0 var(--ink)}
+.stage{position:relative;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:18px 18px 22px;box-shadow:var(--shadow);overflow:hidden}
+.bar-wrap{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 85%, var(--bg2), transparent 70%);border-radius:20px}
 #barSvg{width:100%;height:100%;overflow:visible}
-.status{font-variant-numeric:tabular-nums;color:var(--soft);font-size:.92rem;text-align:center;min-height:1.5em;margin:4px 0 12px}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.verdict{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-.verdict .name{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.1;margin:0 0 6px}
+.status{font-family:Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--plum);font-size:1.05rem;text-align:center;min-height:1.5em;margin:6px 0 12px;font-weight:500}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.verdict{margin-top:20px;border-top:2px dotted var(--line);padding-top:16px}
+.verdict .name{font-weight:700;font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1.1;margin:0 0 6px}
 .verdict p{margin:0 0 8px;max-width:58ch}
-.verdict .meta{font-weight:600}
+.verdict .meta{font-weight:700}
+.badge{display:inline-block;font-size:.5em;vertical-align:middle;background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px;margin-left:6px;transform:rotate(-4deg)}
 .empty{color:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.stat b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:1.6rem;font-weight:400;line-height:1.1}
-.stat span{color:var(--soft);font-size:.86rem}
-/* Microscope */
-.micro{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--bg);border-radius:18px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;font-weight:600;line-height:1.1;color:var(--plum)}
+.stat span{color:var(--soft);font-size:.82rem;font-weight:600}
+.micro{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:22px}
 @media (max-width:760px){.micro{grid-template-columns:1fr}}
 #scope{width:100%;max-width:260px;aspect-ratio:1;display:block;margin:0 auto}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 12px}
-.tabs button{font:inherit;font-size:.88rem;background:transparent;border:1px solid var(--line);color:var(--soft);padding:5px 11px;border-radius:999px;cursor:pointer}
-.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
-.census{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--liq)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.tabs button{font:inherit;font-size:.88rem;font-weight:600;background:var(--panel);border:2px solid var(--line);color:var(--soft);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.census{display:flex;height:18px;border-radius:999px;overflow:hidden;background:var(--liq)}
 .census div{transition:width .45s}
-.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:.86rem;color:var(--soft);padding:0;list-style:none}
-.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.stage-note{margin:12px 0 0;max-width:60ch}
-.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
-.form{border-top:3px solid;padding-top:8px}
-.form b{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:1.15rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:.86rem;color:var(--soft);padding:0;list-style:none;font-weight:600}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stage-note{margin:12px 0 0;max-width:60ch;background:var(--bg);border-radius:18px;padding:12px 14px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.form{border-radius:20px;padding:12px 14px;background:var(--bg);border-top:0 !important;position:relative}
+.form::before{content:"";display:block;width:26px;height:26px;border-radius:9px;background:var(--c);margin-bottom:6px;transform:rotate(12deg)}
+.form b{font-weight:600;font-size:1.15rem}
 .form p{margin:2px 0 0;font-size:.86rem;color:var(--soft)}
-.chart-wrap{overflow-x:auto;margin-top:8px}
+.chart-wrap{overflow-x:auto;margin-top:8px;background:var(--bg);border-radius:20px;padding:8px}
 #chart{width:100%;min-width:520px;display:block}
-.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px}
 @media (max-width:820px){.lower{grid-template-columns:1fr}}
-.challenges{list-style:none;padding:0;margin:0}
-.challenges li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.4rem 1fr;gap:8px}
-.challenges li:first-child{border-top:0}
-.challenges .mark{color:var(--line);font-size:1.1rem;line-height:1.3}
+.challenges{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.challenges li{padding:10px 12px;border-radius:18px;background:var(--bg);display:grid;grid-template-columns:1.6rem 1fr;gap:8px}
+.challenges .mark{color:var(--soft);font-size:1.15rem;line-height:1.3}
+.challenges li.done{background:color-mix(in srgb, var(--mint) 35%, var(--panel))}
 .challenges li.done .mark{color:var(--gold)}
 details{font-size:.88rem;color:var(--soft)}
-summary{cursor:pointer}
-.box{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+.box{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media (max-width:520px){.box{grid-template-columns:repeat(3,1fr)}}
-.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;text-align:center;font-size:.74rem;padding:4px;color:var(--soft);line-height:1.2}
-.cell.found{color:var(--ink)}
-.cell svg{width:58%;height:auto;display:block;margin:0 auto 4px}
-@media (prefers-reduced-motion: reduce){.census div{transition:none}}
+.cell{aspect-ratio:1;border:2px dashed var(--line);border-radius:18px;display:grid;place-items:center;text-align:center;font-size:.72rem;padding:4px;color:var(--soft);line-height:1.15;font-weight:700}
+.cell.found{color:var(--ink);border-style:solid;background:var(--bg);transform:rotate(var(--r,0deg))}
+.cell svg{width:70%;height:auto;display:block;margin:0 auto 4px}
+.sound{position:absolute;top:14px;right:14px;z-index:4;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--panel);font-size:1.05rem;cursor:pointer;display:grid;place-items:center}
+.sound:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.confetti{position:absolute;top:0;left:0;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.6s ease-in forwards;z-index:3}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),420px) rotate(var(--rot));opacity:0}}
+.bounce{animation:bounce .5s}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.06,.94)}70%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+.mascot-float{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ---- decoration ---- */
+.drip{display:block;width:100%;height:64px;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.drip path{fill:#4A2618}
+.drip .shine{fill:#fff;opacity:.12}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .drip path{fill:#6B3A26}}
+main{padding-top:12px}
+h2{position:relative;display:inline-block;padding-bottom:6px}
+h2::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:8px;background:no-repeat left/100% 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q 10 1 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 119 5' fill='none' stroke='%23C4923A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.eyebrow-chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 8px;font-weight:700;font-size:.88rem;color:var(--soft);margin-bottom:14px}
+.eyebrow-chip svg{width:22px;height:22px}
+.hero-bar{width:100%;max-width:150px;height:auto;display:block;filter:drop-shadow(0 8px 0 rgba(43,30,38,.08))}
+.hello{grid-template-columns:150px 1fr !important}
+@media (max-width:820px){.hello{grid-template-columns:96px 1fr !important}.hero-bar{max-width:96px}}
+.form::before{background:none !important;width:28px !important;height:28px !important;transform:none !important;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 1 L25.3 7.5 L25.3 20.5 L14 27 L2.7 20.5 L2.7 7.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 1 L25.3 7.5 L25.3 20.5 L14 27 L2.7 20.5 L2.7 7.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  background-color:var(--c) !important}
+.scope-wrap{position:relative;max-width:260px;margin:0 auto}
+.scope-wrap .mag{position:absolute;right:4px;bottom:10px;background:var(--gold);color:#fff;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 9px;transform:rotate(-6deg)}
+/* research */
+.research{margin-top:26px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
+.paper{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.paper::before{content:"";position:absolute;left:18px;right:18px;top:-2px;height:6px;border-radius:0 0 6px 6px;background:var(--c,var(--plum))}
+.paper .tag{align-self:flex-start;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:.8rem;color:var(--ink);background:color-mix(in srgb,var(--c,var(--plum)) 40%,var(--panel));border-radius:999px;padding:2px 10px}
+.paper h3{font-size:1.15rem;margin:0}
+.paper p{margin:0;color:var(--ink);font-size:.95rem}
+.paper .cite{color:var(--soft);font-size:.84rem;margin-top:auto;padding-top:6px;border-top:2px dotted var(--line)}
+.paper .cite a{color:var(--plum);font-weight:700;text-decoration-thickness:2px;text-underline-offset:2px}
+.paper .try{align-self:flex-start;margin-top:4px;font-size:.88rem;padding:7px 14px;box-shadow:0 3px 0 var(--ink)}
+.open-q{margin-top:16px;background:var(--bg);border-radius:20px;padding:14px 16px;border:2px dashed var(--line)}
+.open-q b{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.refs{margin:16px 0 0;padding-left:1.2em;color:var(--soft);font-size:.86rem}
+.refs li{margin-bottom:6px}
+.refs a{color:var(--plum)}
+.flash{animation:flash 1.2s}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 55%,transparent)}}
+footer{text-align:center;color:var(--soft);font-size:.86rem;margin:40px 0 0}
+footer svg{display:block;width:100%;height:56px;transform:scaleY(-1)}
+footer svg path{fill:#4A2618}
+footer .bottom{background:#4A2618;color:#F3E6DC;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));margin-top:-2px}
+@media (prefers-reduced-motion: reduce){.flash{animation:none}}
+
+@media (prefers-reduced-motion: reduce){.census div{transition:none}.confetti,.bounce,.mascot-float{animation:none}.btn,.seg span{transition:none}}
 </style>
 </head>
 <body>
+<svg class="drip" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H1200 V18 C1170,18 1165,46 1150,46 C1135,46 1132,22 1110,22 C1088,22 1090,58 1068,58 C1046,58 1050,20 1020,20 C995,20 990,34 975,34 C960,34 958,16 930,16 C905,16 905,52 884,52 C863,52 866,24 840,24 C818,24 815,38 800,38 C785,38 782,18 755,18 C730,18 728,60 705,60 C682,60 686,22 660,22 C636,22 634,40 618,40 C602,40 600,16 572,16 C548,16 546,44 528,44 C510,44 508,20 485,20 C462,20 460,56 438,56 C416,56 420,24 395,24 C372,24 370,36 355,36 C340,36 338,18 310,18 C286,18 284,50 264,50 C244,50 246,22 220,22 C196,22 195,40 178,40 C161,40 160,16 132,16 C108,16 106,54 86,54 C66,54 68,22 44,22 C22,22 20,34 0,34Z"/></svg>
 <main>
 <header>
-  <h1>Chocolate can crystallize six ways. Only one of them snaps.</h1>
-  <p class="lede">The fat in chocolate, cocoa butter, can stack its molecules into six different crystal shapes. Tempering is the trick of heating and cooling it so almost all of it lands in Form V: glossy, crisp, and melting right at body temperature. Run the process yourself, watch the crystals under a microscope, and see what goes wrong when you miss.</p>
+  <div>
+  <span class="eyebrow-chip"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L20 6 L20 16 L11 21 L2 16 L2 6Z" fill="var(--f5)"/></svg>An interactive chocolate science lab</span>
+  <h1>Chocolate can crystallize six ways. Only <span class="wob">one</span> of them snaps.</h1>
+  </div>
+  <div class="hello">
+  <svg class="hero-bar mascot-float" viewBox="0 0 150 170" aria-hidden="true">
+    <rect x="22" y="14" width="106" height="150" rx="14" fill="#4A2618"/>
+    <g fill="rgba(0,0,0,.16)"><rect x="32" y="24" width="40" height="30" rx="7"/><rect x="78" y="24" width="40" height="30" rx="7"/><rect x="32" y="60" width="40" height="30" rx="7"/><rect x="78" y="60" width="40" height="30" rx="7"/></g>
+    <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"><rect x="30" y="22" width="44" height="34" rx="8"/><rect x="76" y="22" width="44" height="34" rx="8"/><rect x="30" y="58" width="44" height="34" rx="8"/><rect x="76" y="58" width="44" height="34" rx="8"/></g>
+    <path d="M30,22 L50,22 L36,90 L30,90Z" fill="#fff" opacity=".14"/>
+    <path d="M14,92 L136,86 L140,166 L10,166Z" fill="#C4923A"/>
+    <path d="M14,92 L136,86 L134,100 L16,106Z" fill="#E3BF6E"/>
+    <path d="M10,166 L140,166" stroke="#A97A2A" stroke-width="3"/>
+    <rect x="22" y="116" width="106" height="34" rx="8" fill="#7A2E46"/>
+    <text x="75" y="139" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-weight="600" font-size="15" fill="#FBE9DC">Form V</text>
+    <path d="M118,8 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z" fill="var(--gold)"/>
+    <path d="M10,40 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" fill="var(--gold)" opacity=".8"/>
+  </svg>
+  <p class="lede">The fat in chocolate can stack into six different crystal shapes, and only Form V makes it shiny and snappy. Temper a bar, peek at its crystals under a microscope, and see what happens when things go wrong.</p>
+  </div>
 </header>
 
 <div class="layout">
@@ -203,6 +290,7 @@ summary{cursor:pointer}
 
   <div class="stage-col">
     <section class="stage" aria-label="Your chocolate bar">
+      <button class="sound" id="soundBtn" aria-pressed="true" aria-label="Sound">🔊</button>
       <div class="bar-wrap"><svg id="barSvg" viewBox="0 0 380 240" role="img" aria-label="Chocolate bar"></svg></div>
       <p class="status" id="status" aria-live="polite">Set your temperatures, then temper.</p>
       <div class="actions">
@@ -218,7 +306,7 @@ summary{cursor:pointer}
   <h2 id="mic">Under the microscope</h2>
   <p class="hint">Each dot is a patch of cocoa butter. Faint dots are still liquid; colored ones have crystallized into a form.</p>
   <div class="micro">
-    <svg id="scope" viewBox="0 0 260 260" role="img" aria-label="Crystal forms in the chocolate"></svg>
+    <div class="scope-wrap"><svg id="scope" viewBox="0 0 260 260" role="img" aria-label="Crystal forms in the chocolate"></svg><span class="mag">×400</span></div>
     <div>
       <div class="tabs" role="group" aria-label="Stage of the process" id="tabs">
         <button data-s="0" aria-pressed="false">After melting</button>
@@ -244,13 +332,14 @@ summary{cursor:pointer}
   <div class="chart-wrap"><svg id="chart" viewBox="0 0 680 280" role="img" aria-label="Temperature during tempering"></svg></div>
 
   <div class="forms">
-    <div class="form" style="border-color:var(--f2)"><b>I and II</b><p>Melt below 73°F. Form only in very cold chocolate. Soft and crumbly.</p></div>
-    <div class="form" style="border-color:var(--f3)"><b>III</b><p>Melts at 78°F. Forms when chocolate sets in the fridge. Soft, dull.</p></div>
-    <div class="form" style="border-color:var(--f4)"><b>IV</b><p>Melts at 82°F. Forms fastest at room temperature. Soft, melts in your hand.</p></div>
-    <div class="form" style="border-color:var(--f5)"><b>V</b><p>Melts at 93°F, just under body temperature. Glossy, snaps cleanly. The goal.</p></div>
-    <div class="form" style="border-color:var(--f6)"><b>VI</b><p>Melts at 97°F. Grows slowly over months. Hard, waxy, often with grey bloom.</p></div>
+    <div class="form" style="--c:var(--f2)"><b>I and II</b><p>Melt at 63°F and 74°F. Form only in very cold chocolate. Soft and crumbly.</p></div>
+    <div class="form" style="--c:var(--f3)"><b>III</b><p>Melts at 78°F. Forms when chocolate sets in the fridge. Soft, dull.</p></div>
+    <div class="form" style="--c:var(--f4)"><b>IV</b><p>Melts at 82°F. Forms fastest at room temperature. Soft, melts in your hand.</p></div>
+    <div class="form" style="--c:var(--f5)"><b>V</b><p>Melts at 93°F, just under body temperature. Glossy, snaps cleanly. The goal.</p></div>
+    <div class="form" style="--c:var(--f6)"><b>VI</b><p>Melts at 97°F. Grows slowly over months. Hard, waxy, often with grey bloom.</p></div>
   </div>
 </section>
+
 
 <div class="lower">
   <section class="panel">
@@ -264,7 +353,19 @@ summary{cursor:pointer}
     <div class="box" id="box"></div>
   </section>
 </div>
+<section class="panel research" id="research" aria-labelledby="res-h">
+  <h2 id="res-h">What the research says</h2>
+  <p class="hint">The rules in this lab come from published food science. Each card is a real study, and most let you recreate the finding in the lab.</p>
+  <div class="papers" id="papers"></div>
+  <div class="open-q"><b>Still an open question.</b> Scientists still don’t fully agree on how fat bloom forms. A major review concluded that, despite decades of research, the exact mechanisms remain largely unknown, and one of its authors has argued that the crystal-form change seen in bloomed chocolate may be a result of blooming rather than its cause.</div>
+  <h3 style="margin-top:20px">References</h3>
+  <ol class="refs" id="refs"></ol>
+</section>
 </main>
+<footer>
+  <svg viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H1200 V14 C1160,14 1150,40 1130,40 C1110,40 1105,18 1080,18 C1050,18 1052,50 1030,50 C1008,50 1004,20 975,20 C950,20 948,32 930,32 C912,32 910,14 880,14 C855,14 853,46 832,46 C811,46 812,20 786,20 C760,20 758,36 740,36 C722,36 720,16 690,16 C664,16 662,52 640,52 C618,52 620,20 595,20 C570,20 568,34 550,34 C532,34 530,14 500,14 C475,14 473,42 454,42 C435,42 434,18 410,18 C385,18 384,50 362,50 C340,50 342,20 316,20 C292,20 290,32 272,32 C254,32 252,14 222,14 C196,14 195,44 175,44 C155,44 156,20 130,20 C106,20 104,48 84,48 C64,48 66,18 40,18 C20,18 18,28 0,28Z"/></svg>
+  <div class="bottom">The Temper Lab, a multimodal science project. Temperatures are for dark chocolate and simplified from the studies cited above.</div>
+</footer>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -274,7 +375,7 @@ const toC = f => (f - 32) * 5 / 9;
 const fmt = f => `${f}°F <small>(${Math.round(toC(f))}°C)</small>`;
 ["melt","cool","rew"].forEach(id => { const el = $("#" + id); const o = $("#" + id + "Out"); const u = () => o.innerHTML = fmt(el.value); el.addEventListener("input", u); u(); });
 
-const MP = {II:23, III:25.5, IV:27.5, V:33.8, VI:36.2};
+const MP = {II:23.3, III:25.5, IV:27.5, V:33.8, VI:36.3};
 const KIN = {II:2, III:1.5, IV:1.2, V:.6};
 const FORMS = ["II","III","IV","V","VI"];
 
@@ -284,13 +385,14 @@ const OUT = {
   soft:{name:"Soft and dull", text:"Not enough Form V seeds, so most of the bar set as unstable Forms III and IV. It looks matte and melts on your fingers."},
   lost:{name:"Lost temper", text:"You had Form V seeds, then rewarmed past 93°F and melted them. Without seeds, the bar set as unstable crystals."},
   ghost:{name:"Ghost crystals", text:"The chocolate never got hot enough to erase its old crystals. Leftover Form VI seeded the bar, leaving it hard, waxy, and streaky."},
-  thick:{name:"Too thick to pour", text:"So many crystals grew while you waited that the chocolate turned to sludge. It won’t fill the mold and sets dull and lumpy."},
+  thick:{name:"Over-tempered", text:"So many crystals grew while you waited that the chocolate thickened into sludge. Researchers who over-tempered dark chocolate on purpose got bars that were harder, darker, and less glossy."},
   seized:{name:"Seized", text:"A few drops of water made the sugar and cocoa particles clump into a stiff, grainy paste. Oddly, adding a lot more water fixes it, but you’ve made ganache."},
   scorched:{name:"Scorched", text:"Above about 130°F, cocoa solids and sugar start to burn. The chocolate thickens, turns grainy, and tastes bitter."},
   fatbloom:{name:"Fat bloom", text:"Two weeks later, grey streaks. Unstable crystals slowly rearranged into Form VI, and liquid fat migrated to the surface and crystallized there."},
+  carbloom:{name:"Untempered bloom", text:"Two weeks later, dull whitish streaks. Chocolate that sets with no tempering at all gets a different kind of bloom, made mostly of cocoa solids and sugar instead of fat."},
   sugarbloom:{name:"Sugar bloom", text:"Two weeks later, a white dusty film. Cold chocolate collected condensation, which dissolved surface sugar. When it dried, the sugar recrystallized on top."}
 };
-const BOX = ["glossy","almost","soft","lost","ghost","thick","seized","scorched","fatbloom","sugarbloom"];
+const BOX = ["glossy","almost","soft","lost","ghost","thick","seized","scorched","fatbloom","sugarbloom","carbloom"];
 
 function read(){
   return {melt:+$("#melt").value, cool:+$("#cool").value, rew:+$("#rew").value, method:val("method"), stir:val("stir"),
@@ -301,7 +403,7 @@ function simulate(c){
   const m = toC(c.melt), co = toC(c.cool), r = toC(c.rew);
   const empty = () => ({II:0, III:0, IV:0, V:0, VI:0});
   const s1 = empty();
-  s1.VI = clamp((36.2 - m) / 4, 0, 1) * .35;
+  s1.VI = clamp((36.3 - m) / 4, 0, 1) * .35;
   s1.V = clamp((33.8 - m) / 3, 0, 1) * .2;
   const ag = {none:.5, gentle:1, constant:1.5}[c.stir] * (c.method === "table" ? 1.3 : 1);
   const nw = empty(); let tot = 0;
@@ -341,7 +443,8 @@ function simulate(c){
   let later = key;
   if (key !== "seized" && key !== "scorched"){
     const risk = Uf + .5 * VIf + (c.store === "warm" ? .45 : 0) + (key === "thick" ? .2 : 0);
-    if (risk > .4) later = "fatbloom";
+    if (seed < .02 && !c.water) later = "carbloom";
+    else if (risk > .4) later = "fatbloom";
     else if (c.store === "fridge") later = "sugarbloom";
   }
   const meltFeel = key === "seized" || key === "scorched" ? "grainy" : VIf > .25 ? "waxy" : Uf > .4 ? "in your hand" : "in your mouth";
@@ -396,8 +499,7 @@ function hex(x, y, r, rot){
   return p + "Z";
 }
 function drawScope(s){
-  let out = `<circle cx="130" cy="130" r="126" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
-             <circle cx="130" cy="130" r="118" fill="none" stroke="var(--line)"/>`;
+  let out = `<circle cx="130" cy="130" r="127" fill="var(--gold)"/><circle cx="130" cy="130" r="127" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="40 300" transform="rotate(-140 130 130)"/><circle cx="130" cy="130" r="118" fill="var(--panel)"/><circle cx="130" cy="130" r="118" fill="none" stroke="var(--line)" stroke-width="2"/>`;
   const order = ["V","VI","IV","III","II"];
   const n = DOTS.length;
   const cuts = []; let acc = 0;
@@ -405,9 +507,10 @@ function drawScope(s){
   DOTS.forEach((d, i) => {
     const q = (i + .5) / n;
     const hit = cuts.find(([k, c]) => q < c);
-    out += hit ? `<path d="${hex(d.x, d.y, 6.5, d.rot)}" fill="${COL[hit[0]]}"/>`
+    out += hit ? `<path d="${hex(d.x, d.y, 7, d.rot)}" fill="${COL[hit[0]]}"/>`
                : `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="3.5" fill="var(--liq)"/>`;
   });
+  out += `<path d="M58,70 A90,90 0 0,1 120,30" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>`;
   $("#scope").innerHTML = out;
   const segs = order.map(k => `<div style="width:${(s ? s[k] : 0) * 100}%;background:${COL[k]}" title="Form ${k}"></div>`).join("");
   $("#census").innerHTML = segs;
@@ -438,7 +541,7 @@ function drawChart(r, upto){
   let s = "";
   s += `<rect x="${L}" y="${Y(91)}" width="${CW - L - R}" height="${Y(87.5) - Y(91)}" fill="var(--f5)" opacity=".18"/>`;
   const labs = [];
-  [[73.4,"II"],[77.9,"III"],[81.5,"IV"],[92.8,"V"],[97.2,"VI"]].forEach(([v, k]) => {
+  [[73.9,"II"],[77.9,"III"],[81.5,"IV"],[92.8,"V"],[97.3,"VI"]].forEach(([v, k]) => {
     s += `<line x1="${L}" x2="${CW - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${COL[k]}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
     labs.push({y:Y(v) + 4, t:`Form ${k} melts ${Math.round(v)}°`, c:"var(--soft)"});
   });
@@ -469,61 +572,130 @@ function drawChart(r, upto){
 }
 
 /* ---------- Bar ---------- */
+const BASE = {glossy:"#4A2618", almost:"#52301F", soft:"#6E4A3A", lost:"#6E4A3A", ghost:"#5C3A2E", thick:"#553326", seized:"#634232", scorched:"#3F2A22", fatbloom:"#6A5045", sugarbloom:"#563425", carbloom:"#6B4B3C"};
+const MOOD = {glossy:"sparkle", almost:"content", soft:"sad", lost:"shock", ghost:"spooky", thick:"stuck", seized:"angry", scorched:"dizzy", fatbloom:"tired", sugarbloom:"sneezy", carbloom:"tired"};
+function face(){ return ""; }
+function sparkles(n, cx, cy, spread){
+  let s = "";
+  for (let i = 0; i < n; i++){
+    const a = i / n * Math.PI * 2 + .4, rr = spread * (0.85 + (i % 2) * .25);
+    const x = cx + Math.cos(a) * rr * 1.4, y = cy + Math.sin(a) * rr * .8, k = 5 + (i % 3) * 2;
+    s += `<path d="M${x},${y - k} Q${x},${y} ${x + k},${y} Q${x},${y} ${x},${y + k} Q${x},${y} ${x - k},${y} Q${x},${y} ${x},${y - k}Z" fill="var(--gold)"/>`;
+  }
+  return s;
+}
 function barLook(r, later){
   const k = later ? r.later : r.key;
-  const base = {glossy:"#3A1E14", almost:"#45261A", soft:"#5E4033", lost:"#5E4033", ghost:"#4E3227", thick:"#4A2C20", seized:"#5A3A2A", scorched:"#3E2A22", fatbloom:"#5A4136", sugarbloom:"#4A2E22"}[k];
-  return {k, base, gloss: later && k !== r.key ? Math.min(r.gloss, 10) : r.gloss};
+  return {k, base:BASE[k], gloss: later && k !== r.key ? Math.min(r.gloss, 10) : r.gloss};
 }
 function drawBar(r, opts = {}){
   const {state = "bar", later = false, snap = 0} = opts;
   const svg = $("#barSvg");
-  if (state === "empty"){ svg.innerHTML = moldOnly(); return; }
-  if (state === "liquid"){ svg.innerHTML = moldOnly() + `<rect x="62" y="52" width="256" height="136" rx="6" fill="#4A2A1E" opacity="${opts.fill || 1}"/>`; return; }
-  const look = barLook(r, later);
-  const gid = "g" + Math.random().toString(36).slice(2, 7);
-  let defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".46" stop-color="#fff" stop-opacity="${(look.gloss / 100 * .42).toFixed(2)}"/>
-      <stop offset=".54" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
-  if (look.k === "seized" || look.k === "scorched"){
-    let blob = `<path d="M70,150 C60,110 95,70 150,78 C190,60 250,70 290,96 C330,120 318,170 270,182 C220,196 150,192 110,184 C80,178 74,166 70,150Z" fill="${look.base}"/>`;
-    for (let i = 0; i < 70; i++){ const x = 85 + (i * 53 % 220), y = 90 + (i * 37 % 88); blob += `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="${look.k === "scorched" ? "#20140F" : "#7A5644"}" opacity=".7"/>`; }
-    svg.innerHTML = defs + `<ellipse cx="190" cy="196" rx="140" ry="10" fill="#000" opacity=".12"/>` + blob;
+  if (state === "empty"){
+    svg.innerHTML = moldOnly() + `<text x="190" y="126" text-anchor="middle" font-family="Fredoka, system-ui" font-size="14" fill="var(--soft)">waiting for chocolate…</text>`;
     return;
   }
-  const half = (cols, dx) => {
+  if (state === "liquid"){
+    const mood = opts.mood || "sleepy";
+    svg.innerHTML = moldOnly() + `<path d="M64,150 C64,110 110,96 190,98 C270,96 316,110 316,150 C316,182 270,188 190,188 C110,188 64,182 64,150Z" fill="#5A3020" opacity="${opts.fill || 1}"/>` + `<path d="M110,120 q30,-12 70,-6" stroke="#fff" stroke-width="5" opacity=".25" fill="none" stroke-linecap="round"/>` + face(mood, 190, 145, 1, "#5A3020") + "";
+    return;
+  }
+  const look = barLook(r, later);
+  const gid = "g" + Math.random().toString(36).slice(2, 7);
+  const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="${(look.gloss / 100 * .45).toFixed(2)}"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  const mood = MOOD[look.k];
+  if (look.k === "seized" || look.k === "scorched"){
+    let blob = `<path d="M70,150 C60,110 95,70 150,78 C190,60 250,70 290,96 C330,120 318,170 270,182 C220,196 150,192 110,184 C80,178 74,166 70,150Z" fill="${look.base}"/>`;
+    for (let i = 0; i < 50; i++){ const x = 85 + (i * 53 % 220), y = 90 + (i * 37 % 88); if (Math.abs(x - 190) < 40 && Math.abs(y - 135) < 28) continue; blob += `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="${look.k === "scorched" ? "#20140F" : "#8A6250"}" opacity=".7"/>`; }
+    if (look.k === "scorched") blob += `<path d="M150,60 q-8,-14 4,-26 M190,54 q-8,-14 4,-26 M230,60 q-8,-14 4,-26" stroke="var(--soft)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>`;
+    svg.innerHTML = defs + `<ellipse cx="190" cy="198" rx="140" ry="10" fill="#000" opacity=".1"/>` + blob + face(mood, 192, 132, 1.15, look.base);
+    return;
+  }
+  const half = cols => {
     let g = "";
     const x0 = 60 + cols[0] * 66;
-    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="${look.base}"/>`;
+    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="14" fill="${look.base}"/>`;
     cols.forEach(cIdx => { for (let row = 0; row < 3; row++){
       const x = 66 + cIdx * 66, y = 56 + row * 44;
-      g += `<rect x="${x}" y="${y}" width="54" height="36" rx="4" fill="${look.base}" stroke="rgba(255,255,255,${(.06 + look.gloss / 100 * .14).toFixed(2)})" stroke-width="1.5"/>`;
-      g += `<rect x="${x + 4}" y="${y + 4}" width="46" height="28" rx="3" fill="rgba(0,0,0,.12)"/>`;
+      g += `<rect x="${x}" y="${y}" width="54" height="36" rx="9" fill="${look.base}" stroke="rgba(255,255,255,${(.08 + look.gloss / 100 * .16).toFixed(2)})" stroke-width="2"/>`;
+      g += `<rect x="${x + 5}" y="${y + 5}" width="44" height="26" rx="6" fill="rgba(0,0,0,.12)"/>`;
     }});
-    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="url(#${gid})"/>`;
+    g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="14" fill="url(#${gid})"/>`;
     if (look.k === "fatbloom" || look.k === "almost" || look.k === "ghost"){
-      const op = look.k === "fatbloom" ? .55 : look.k === "ghost" ? .35 : .18;
-      for (let i = 0; i < 7; i++){ const y = 62 + i * 18; g += `<path d="M${x0 + 4},${y} C${x0 + 40},${y - 10} ${x0 + 80},${y + 12} ${x0 + cols.length * 66 - 4},${y - 4}" stroke="#C9C2BC" stroke-width="${2 + (i % 2) * 2}" fill="none" opacity="${op}" stroke-linecap="round"/>`; }
+      const op = look.k === "fatbloom" ? .5 : look.k === "ghost" ? .32 : .16;
+      for (let i = 0; i < 7; i++){ const y = 62 + i * 18; g += `<path d="M${x0 + 6},${y} C${x0 + 40},${y - 10} ${x0 + 80},${y + 12} ${x0 + cols.length * 66 - 6},${y - 4}" stroke="#D9D2CC" stroke-width="${2 + (i % 2) * 2}" fill="none" opacity="${op}" stroke-linecap="round"/>`; }
+    }
+    if (look.k === "carbloom"){
+      for (let i = 0; i < 14; i++){ const x = x0 + 14 + (i * 47 % (cols.length * 66 - 28)), y = 64 + (i * 31 % 110); g += `<ellipse cx="${x}" cy="${y}" rx="${10 + (i % 4) * 5}" ry="${5 + (i % 3) * 3}" fill="#CDBBAE" opacity=".35"/>`; }
     }
     if (look.k === "sugarbloom"){
-      for (let i = 0; i < 90; i++){ const x = x0 + 6 + (i * 29 % (cols.length * 66 - 12)), y = 56 + (i * 41 % 128); g += `<circle cx="${x}" cy="${y}" r="${.8 + (i % 3) * .5}" fill="#F4F0EC" opacity=".7"/>`; }
+      for (let i = 0; i < 90; i++){ const x = x0 + 8 + (i * 29 % (cols.length * 66 - 16)), y = 58 + (i * 41 % 126); g += `<circle cx="${x}" cy="${y}" r="${.8 + (i % 3) * .5}" fill="#FFF8F4" opacity=".75"/>`; }
     }
-    if (look.k === "soft" || look.k === "lost") g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="5" fill="#BFB3AA" opacity=".12"/>`;
+    if (look.k === "soft" || look.k === "lost") g += `<rect x="${x0}" y="50" width="${cols.length * 66}" height="140" rx="14" fill="#D8C8C0" opacity=".12"/>`;
+    if (snap > .5) g += face(r.snap >= 60 ? (look.k === "glossy" ? "sparkle" : "happy") : mood, x0 + 66, 122, .75, look.base);
     return g;
   };
-  let left = half([0, 1]), right = half([2, 3]);
+  const left = half([0, 1]), right = half([2, 3]);
   let tl = "", tr = "", label = "";
   if (snap){
-    if (r.snap >= 60){ tl = `rotate(${-8 * snap} 192 190) translate(${-14 * snap},0)`; tr = `rotate(${8 * snap} 192 190) translate(${14 * snap},0)`; label = snap > .6 ? `<text x="190" y="30" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="26" font-style="italic" fill="var(--ink)">snap.</text>` : ""; }
-    else { tl = `rotate(${8 * snap} 192 190)`; tr = `rotate(${-8 * snap} 192 190)`; label = snap > .6 ? `<text x="190" y="30" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="22" font-style="italic" fill="var(--soft)">it bends instead…</text>` : ""; }
+    if (r.snap >= 60){ tl = `rotate(${-8 * snap} 192 190) translate(${-16 * snap},0)`; tr = `rotate(${8 * snap} 192 190) translate(${16 * snap},0)`; label = snap > .6 ? `<text x="190" y="32" text-anchor="middle" font-family="Fredoka, system-ui" font-weight="700" font-size="30" fill="var(--plum)">SNAP!</text>` : ""; }
+    else { tl = `rotate(${8 * snap} 192 190)`; tr = `rotate(${-8 * snap} 192 190)`; label = snap > .6 ? `<text x="190" y="32" text-anchor="middle" font-family="Fredoka, system-ui" font-weight="600" font-size="22" fill="var(--soft)">…it just bends</text>` : ""; }
   }
-  svg.innerHTML = defs + `<ellipse cx="190" cy="200" rx="150" ry="9" fill="#000" opacity=".12"/>` + `<g transform="${tl}">${left}</g><g transform="${tr}">${right}</g>` + label;
+  const centerFace = snap > .5 ? "" : face(mood, 192, 122, 1.05, look.base);
+  const glitter = look.k === "glossy" && !snap ? sparkles(6, 192, 120, 120) : "";
+  svg.innerHTML = defs + `<ellipse cx="190" cy="204" rx="150" ry="9" fill="#000" opacity=".1"/>` + `<g transform="${tl}">${left}</g><g transform="${tr}">${right}</g>` + centerFace + glitter + label;
 }
 function moldOnly(){
-  let s = `<rect x="56" y="46" width="268" height="148" rx="8" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>`;
-  return s;
+  return `<rect x="56" y="46" width="268" height="148" rx="18" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 7"/>`;
 }
-
+/* ---------- Fun: confetti and sounds ---------- */
+let soundOn = true, actx = null;
+try { soundOn = localStorage.getItem("temperSound") !== "off"; } catch(e){}
+function ctx(){ if (!actx){ try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } } if (actx.state === "suspended") actx.resume(); return actx; }
+function tone(freq, start, dur, type = "sine", vol = .18, glideTo){
+  const c = ctx(); if (!c || !soundOn) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+function snapSound(){
+  const c = ctx(); if (!c || !soundOn) return;
+  const len = c.sampleRate * .07, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  f.type = "highpass"; f.frequency.value = 1800; g.gain.value = .5;
+  src.buffer = buf; src.connect(f).connect(g).connect(c.destination); src.start();
+}
+const SFX = {
+  yay(){ [659, 784, 988, 1319].forEach((f, i) => tone(f, i * .09, .35, "triangle", .14)); },
+  aww(){ tone(330, 0, .45, "triangle", .14, 196); },
+  pop(){ tone(880, 0, .12, "sine", .16, 1400); },
+  squish(){ tone(180, 0, .3, "sine", .2, 120); },
+  ding(){ tone(1047, 0, .5, "sine", .12); tone(1568, .06, .5, "sine", .08); }
+};
+function confetti(n = 40){
+  if (reduce) return;
+  const st = document.querySelector(".stage"), cols = ["var(--spr1)", "var(--spr2)", "var(--spr3)", "var(--spr4)", "var(--plum)"];
+  for (let i = 0; i < n; i++){
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.style.left = (Math.random() * 100) + "%";
+    c.style.top = (-10 - Math.random() * 40) + "px";
+    c.style.background = cols[i % cols.length];
+    c.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    c.style.animationDelay = (Math.random() * .3) + "s";
+    if (i % 3 === 0) c.style.borderRadius = "50%";
+    st.appendChild(c);
+    setTimeout(() => c.remove(), 2100);
+  }
+}
+function bounceBar(){ const w = document.querySelector(".bar-wrap"); w.classList.remove("bounce"); void w.offsetWidth; w.classList.add("bounce"); }
 /* ---------- Challenges & box ---------- */
 const CH_ = [
   {id:"temper", name:"Temper it perfectly", test:(r) => r.key === "glossy", hint:"Melt fully, cool into the zone where Form V can form, then rewarm just enough to clear everything below it."},
@@ -537,24 +709,22 @@ let found = new Set(), done = new Set();
 try { found = new Set(JSON.parse(localStorage.getItem("temperBox") || "[]")); done = new Set(JSON.parse(localStorage.getItem("temperCh") || "[]")); } catch(e){}
 function save(){ try { localStorage.setItem("temperBox", JSON.stringify([...found])); localStorage.setItem("temperCh", JSON.stringify([...done])); } catch(e){} }
 function miniBar(k){
-  const base = {glossy:"#3A1E14", almost:"#45261A", soft:"#5E4033", lost:"#5E4033", ghost:"#4E3227", thick:"#4A2C20", seized:"#5A3A2A", scorched:"#3E2A22", fatbloom:"#5A4136", sugarbloom:"#4A2E22"}[k];
-  if (k === "seized" || k === "scorched") return `<svg viewBox="0 0 60 40"><path d="M8,26 C4,12 18,6 30,9 C44,4 56,12 54,24 C52,34 30,36 16,34 C10,33 9,30 8,26Z" fill="${base}"/></svg>`;
-  let extra = k === "fatbloom" ? `<path d="M6,14 C20,8 36,20 54,12 M6,26 C22,20 38,32 54,24" stroke="#C9C2BC" stroke-width="2.5" fill="none" opacity=".6"/>` :
-              k === "sugarbloom" ? Array.from({length:18}, (_, i) => `<circle cx="${8 + (i * 13 % 44)}" cy="${8 + (i * 7 % 24)}" r="1" fill="#F4F0EC"/>`).join("") :
-              k === "glossy" ? `<path d="M14,6 L30,6 L18,34 L4,34Z" fill="#fff" opacity=".22"/>` : "";
-  return `<svg viewBox="0 0 60 40"><rect x="3" y="4" width="54" height="32" rx="3" fill="${base}"/>${extra}</svg>`;
+  const base = BASE[k];
+  const body = (k === "seized" || k === "scorched") ? `<path d="M10,40 C4,20 22,8 40,12 C60,6 76,18 74,36 C72,52 44,56 22,52 C14,51 11,46 10,40Z" fill="${base}"/>`
+    : `<rect x="6" y="8" width="68" height="46" rx="9" fill="${base}"/>` + (k === "fatbloom" ? `<path d="M10,18 C26,12 46,26 70,16 M10,44 C28,38 48,50 70,42" stroke="#D9D2CC" stroke-width="3" fill="none" opacity=".6"/>` : k === "sugarbloom" ? Array.from({length:22}, (_, i) => `<circle cx="${10 + (i * 13 % 60)}" cy="${12 + (i * 7 % 38)}" r="1.1" fill="#FFF8F4"/>`).join("") : "");
+  return `<svg viewBox="0 0 80 62">${body}${face(MOOD[k], 40, 30, .62, base)}</svg>`;
 }
 function renderSide(){
   $("#challenges").innerHTML = CH_.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><span class="mark" aria-hidden="true">${done.has(c.id) ? "✦" : "○"}</span><div><b>${c.name}</b>${done.has(c.id) ? "" : `<details><summary>Hint</summary>${c.hint}</details>`}</div></li>`).join("");
   $("#chCount").textContent = `${done.size} of ${CH_.length} complete`;
-  $("#box").innerHTML = BOX.map(k => `<div class="cell ${found.has(k) ? "found" : ""}">${found.has(k) ? miniBar(k) + OUT[k].name : "?"}</div>`).join("");
+  $("#box").innerHTML = BOX.map(k => `<div class="cell ${found.has(k) ? "found" : ""}" style="--r:${(BOX.indexOf(k) % 3 - 1) * 3}deg">${found.has(k) ? miniBar(k) + OUT[k].name : "?"}</div>`).join("");
   $("#boxCount").textContent = `${found.size} of ${BOX.length} specimens collected`;
 }
 
 /* ---------- Verdict ---------- */
 function verdict(r, extra){
   const o = OUT[r.key];
-  $("#verdict").innerHTML = `<p class="name">${o.name}${extra.isNew ? " <span style=\"font-size:.55em;color:var(--gold)\">new specimen</span>" : ""}</p><p>${o.text}</p>
+  $("#verdict").innerHTML = `<p class="name">${o.name}${extra.isNew ? " <span class=\"badge\">new!</span>" : ""}</p><p>${o.text}</p>
     ${extra.pred ? `<p class="meta">${extra.pred}</p>` : ""}${extra.ch.length ? `<p class="meta">Challenge complete: ${extra.ch.join(", ")}</p>` : ""}
     <div class="stats"><div class="stat"><b>${r.gloss}</b><span>shine, out of 100</span></div><div class="stat"><b>${r.snap}</b><span>snap, out of 100</span></div><div class="stat"><b>${r.meltFeel}</b><span>where it melts</span></div></div>`;
 }
@@ -582,7 +752,7 @@ $("#go").onclick = () => {
   const dur = reduce ? 1 : 6000, t0 = performance.now();
   const P = path(r), tmax = P.pts[P.pts.length - 1][0];
   const fr = P.marks.map(t => t / tmax);
-  const labels = ["Melting", "Cooling", "Rewarming", "Setting in the mold"];
+  const labels = ["Melting… erasing the old crystals", "Cooling… brrr, crystals are forming", "Rewarming… melting away the wobbly crystals", "Setting in the mold… almost there"];
   function frame(now){
     const p = clamp((now - t0) / dur, 0, 1);
     drawChart(r, p);
@@ -590,13 +760,16 @@ $("#go").onclick = () => {
     const si = stage < 0 ? 3 : stage;
     const shown = Math.max(0, si - 1);
     if (shown !== shownStage || p === 1) setStage(p === 1 ? 3 : shown);
-    $("#status").textContent = p < 1 ? labels[si] + "…" : "Done. Try snapping it.";
-    if (p < 1) drawBar(r, {state:"liquid", fill:p < fr[2] ? .35 : clamp((p - fr[2]) / (fr[3] - fr[2]) * 1.4, .35, 1)});
+    $("#status").textContent = p < 1 ? labels[si] : "All set! Try snapping it in half.";
+    if (p < 1) drawBar(r, {state:"liquid", mood:[r.melt > 125 ? "hot" : "sleepy", "brr", "happy", "content"][si], fill:p < fr[2] ? .35 : clamp((p - fr[2]) / (fr[3] - fr[2]) * 1.4, .35, 1)});
     if (p < 1){ requestAnimationFrame(frame); return; }
     drawBar(r, {});
     const isNew = !found.has(r.key); found.add(r.key);
     const ch = []; CH_.forEach(cc => { if (!done.has(cc.id) && cc.test(r, false)){ done.add(cc.id); ch.push(cc.name); } });
     verdict(r, {isNew, pred, ch});
+    bounceBar();
+    if (r.key === "glossy"){ SFX.yay(); confetti(45); } else SFX.aww();
+    if (ch.length) setTimeout(() => { SFX.ding(); confetti(30); }, 500);
     save(); renderSide();
     ["#go","#snapBtn","#ffBtn"].forEach(s => $(s).disabled = false);
     $("#go").textContent = "Temper another batch";
@@ -611,6 +784,7 @@ $("#snapBtn").onclick = () => {
   if (!current) return;
   const r = current, t0 = performance.now(), dur = reduce ? 1 : 700;
   (function f(now){ const p = clamp((now - t0) / dur, 0, 1); drawBar(r, {later:r.isLater, snap:1 - Math.pow(1 - p, 3)}); if (p < 1) requestAnimationFrame(f); })(t0);
+  if (r.snap >= 60) snapSound(); else SFX.squish();
   $("#status").textContent = r.snap >= 60 ? "A clean, sharp break: tightly packed Form V crystals." : "No snap. Loosely packed unstable crystals bend instead of breaking.";
 };
 $("#ffBtn").onclick = () => {
@@ -624,11 +798,84 @@ $("#ffBtn").onclick = () => {
   let msg;
   if (k === r.key) msg = r.key === "glossy" ? "Two weeks later: still glossy. Form V is stable enough to last for months in a cool, dry place." : "Two weeks later: about the same.";
   else msg = OUT[k].name + ". " + OUT[k].text;
-  $("#status").textContent = "Two weeks later";
+  $("#status").textContent = "Two weeks later…";
+  bounceBar(); if (k === "glossy") SFX.ding(); else SFX.aww();
+  if (ch.length){ SFX.ding(); confetti(30); }
   const add = `<p class="meta" style="margin-top:14px">${msg}${isNew ? " (new specimen)" : ""}</p>${ch.length ? `<p class="meta">Challenge complete: ${ch.join(", ")}</p>` : ""}`;
   $("#verdict").insertAdjacentHTML("beforeend", add);
   $("#ffBtn").disabled = true;
 };
+
+document.querySelectorAll('.seg input, #water').forEach(i => i.addEventListener("change", () => SFX.pop()));
+const sb = $("#soundBtn");
+const syncSound = () => { sb.textContent = soundOn ? "🔊" : "🔇"; sb.setAttribute("aria-pressed", String(soundOn)); sb.title = soundOn ? "Sound on" : "Sound off"; };
+sb.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("temperSound", soundOn ? "on" : "off"); } catch(e){} syncSound(); if (soundOn) SFX.pop(); };
+syncSound();
+
+/* ---------- Research ---------- */
+const REFS = [
+  {id:"wl", text:"Wille, R. L., & Lutton, E. S. (1966). Polymorphism of cocoa butter. Journal of the American Oil Chemists’ Society, 43, 491–496.", url:"https://doi.org/10.1007/BF02641273"},
+  {id:"lo", text:"Loisel, C., Keller, G., Lecq, G., Bourgaux, C., & Ollivon, M. (1998). Phase transitions and polymorphism of cocoa butter. Journal of the American Oil Chemists’ Society, 75, 425–439.", url:"https://doi.org/10.1007/s11746-998-0245-y"},
+  {id:"ap", text:"Afoakwa, E. O., & Paterson, A. (2011). Tempering, polymorphism and fat crystallization during industrial chocolate manufacture: Regimes, behaviours and their effects on finished chocolate quality. In New Topics in Food Engineering. Nova Science Publishers.", url:"https://ugspace.ug.edu.gh/items/f03f006e-66e2-4dc2-bedc-a32d35abfb77/full"},
+  {id:"a08", text:"Afoakwa, E. O., Paterson, A., Fowler, M., & Vieira, J. (2008). Effects of tempering and fat crystallisation behaviour on microstructure, mechanical properties and appearance in dark chocolate systems. Journal of Food Engineering, 89(2), 128–136.", url:"https://doi.org/10.1016/j.jfoodeng.2008.04.021"},
+  {id:"a09", text:"Afoakwa, E. O., Paterson, A., Fowler, M., & Vieira, J. (2009). Fat bloom development and structure-appearance relationships during storage of under-tempered dark chocolates. Journal of Food Engineering, 91(4), 571–581.", url:"https://doi.org/10.1016/j.jfoodeng.2008.10.011"},
+  {id:"h89a", text:"Hachiya, I., Koyano, T., & Sato, K. (1989). Seeding effects on crystallization behavior of cocoa butter. Agricultural and Biological Chemistry, 53(2), 327–332.", url:"https://doi.org/10.1080/00021369.1989.10869318"},
+  {id:"h89b", text:"Hachiya, I., Koyano, T., & Sato, K. (1989). Observation of seeding effects on fat bloom of dark chocolate. Food Structure, 8(2), Article 12.", url:"https://digitalcommons.usu.edu/foodmicrostructure/vol8/iss2/12"},
+  {id:"lh", text:"Lonchampt, P., & Hartel, R. W. (2004). Fat bloom in chocolate and compound coatings. European Journal of Lipid Science and Technology, 106, 241–274.", url:"https://doi.org/10.1002/ejlt.200400938"},
+  {id:"ift", text:"Clark, J. P. (2004). Crystallization is key in confectionery processes. Food Technology, Institute of Food Technologists (on Richard Hartel’s research).", url:"https://www.ift.org/food-technology-magazine/crystallization-is-key-in-confectionery-processes"},
+  {id:"gz", text:"Ghosh, V., Ziegler, G. R., & Anantheswaran, R. C. (2002). Fat, moisture, and ethanol migration through chocolates and confectionary coatings. Critical Reviews in Food Science and Nutrition, 42(6), 583–626.", url:"https://doi.org/10.1080/20024091054265"},
+  {id:"atk", text:"America’s Test Kitchen. How to fix seized chocolate. Cook’s Illustrated (cooking reference, not a peer-reviewed study).", url:"https://www.americastestkitchen.com/cooksillustrated/how-tos/5712-how-to-fix-seized-chocolate"}
+];
+const PAPERS = [
+  {tag:"1966", c:"var(--f5)", title:"Six crystal forms are discovered",
+   text:"Using X-ray diffraction, Wille and Lutton identified six crystal forms of cocoa butter and numbered them I to VI by melting point. Their numbering is still used today, and the melting points in this lab come from their measurements.",
+   refs:["wl"]},
+  {tag:"1998", c:"var(--f4)", title:"All six forms, caught in the act",
+   text:"Three decades later, researchers watched the crystals form in real time by running calorimetry and X-ray diffraction on the same sample. They confirmed all six forms, and traced them to the main fat molecules in cocoa butter.",
+   refs:["lo"]},
+  {tag:"Why Form V", c:"var(--plum)", title:"The one form chocolatiers want",
+   text:"Form V melts at about 32–34°C (90–93°F). It gives chocolate its gloss and snap, a longer shelf life, and a slight shrink as it sets, which is how bars pop cleanly out of their molds.",
+   refs:["ap"], try:{label:"Temper a perfect bar", set:{melt:120, cool:80, rew:89, method:"table", stir:"gentle", wait:"0", store:"cool", water:false}}},
+  {tag:"Too much", c:"var(--f6)", title:"You can over-temper, too",
+   text:"When researchers deliberately over-tempered dark chocolate, the bars came out harder, darker, and less glossy. Under-tempering caused bloom. Only the right amount of crystallization gave good texture and shine.",
+   refs:["a08"], try:{label:"Over-temper it", set:{melt:120, cool:80, rew:89, method:"table", stir:"gentle", wait:"30", store:"cool", water:false}}},
+  {tag:"Bloom timeline", c:"var(--f3)", title:"How fast bad chocolate blooms",
+   text:"Under-tempered bars stored at room temperature started blooming within a day. Their unstable Form IV crystals shifted toward Form VI within three days, and white crystals had spread through the bar after about four. Big crystals grew by eating small ones, a process called Ostwald ripening.",
+   refs:["a09"], try:{label:"Under-temper, then fast-forward", set:{melt:120, cool:90, rew:90, method:"bowl", stir:"gentle", wait:"0", store:"cool", water:false}}},
+  {tag:"Seeding", c:"var(--f5)", title:"Seeds help, but temperature decides",
+   text:"Adding seed crystals sped up crystallization, and Form VI seeds worked best. Surprisingly, the form that grew was set mostly by temperature, not by the seed: Forms IV and V at 25°C (77°F), but V and VI at 30°C (86°F).",
+   refs:["h89a"], try:{label:"Try the seeding shortcut", set:{melt:120, cool:88, rew:89, method:"seed", stir:"gentle", wait:"0", store:"cool", water:false}}},
+  {tag:"Industry trick", c:"var(--f2)", title:"Seeds that fight bloom",
+   text:"Factory seeding can also protect chocolate later on. In heat-cycling tests, a special fat seed called BOB gave the best bloom resistance, and adding 5% of it fully prevented bloom even after cycling between 38°C and 20°C.",
+   refs:["h89b"]},
+  {tag:"Melted in the car", c:"var(--f6)", title:"A third kind of bloom",
+   text:"Chocolate that melts and resolidifies without tempering, like a bar left in a hot car, gets a whitish surface that isn’t fat bloom at all. Hartel’s group found it is mostly cocoa solids and sugar, with almost no fat.",
+   refs:["ift"], try:{label:"Skip tempering, then fast-forward", set:{melt:120, cool:94, rew:94, method:"bowl", stir:"none", wait:"0", store:"warm", water:false}}},
+  {tag:"Moisture", c:"var(--f3)", title:"Water is chocolate’s enemy",
+   text:"Moisture moving into chocolate causes sugar bloom, and moisture or fat migration is a common defect in coated sweets. In the kitchen, even a few drops of water turn the sugar into a sticky syrup that glues cocoa particles into grainy clumps.",
+   refs:["gz","atk"], try:{label:"Drip some water in", set:{melt:120, cool:80, rew:89, method:"table", stir:"gentle", wait:"0", store:"cool", water:true}}}
+];
+function refNum(id){ return REFS.findIndex(r => r.id === id) + 1; }
+function renderResearch(){
+  $("#refs").innerHTML = REFS.map(r => `<li>${r.text} <a href="${r.url}" target="_blank" rel="noopener">Link</a></li>`).join("");
+  $("#papers").innerHTML = PAPERS.map((p, i) => `<article class="paper" style="--c:${p.c}">
+    <span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.text}</p>
+    ${p.try ? `<button class="btn try" data-i="${i}">${p.try.label}</button>` : ""}
+    <div class="cite">${p.refs.map(id => { const r = REFS.find(x => x.id === id); const m = r.text.match(/^(.*?\(\d{4}\))/); const short = m ? m[1] : r.text.split(". ")[0]; return `[${refNum(id)}] <a href="${r.url}" target="_blank" rel="noopener">${short}</a>`; }).join("<br>")}</div>
+  </article>`).join("");
+  document.querySelectorAll(".paper .try").forEach(b => b.onclick = () => applyPreset(PAPERS[+b.dataset.i].try.set));
+}
+function applyPreset(c){
+  [["melt",c.melt],["cool",c.cool],["rew",c.rew]].forEach(([id, v]) => { const el = $("#" + id); el.value = v; el.dispatchEvent(new Event("input")); });
+  [["method",c.method],["stir",c.stir],["wait",c.wait],["store",c.store]].forEach(([n, v]) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; });
+  $("#water").checked = !!c.water;
+  const panel = document.querySelector('section[aria-labelledby="proc"]');
+  panel.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+  $("#status").textContent = "Settings loaded from the study. Press Temper it!";
+  SFX.pop();
+}
+renderResearch();
 
 drawBar(null, {state:"empty"}); drawChart(null, 0); drawScope(null); renderSide(); setStage(0);
 </script>
