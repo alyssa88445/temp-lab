@@ -70,11 +70,14 @@ h3{font-family:Fredoka,system-ui,sans-serif;font-size:1.1rem;font-weight:600;mar
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .row label,.row span.lab{font-weight:700}
 .row output{font-variant-numeric:tabular-nums;color:var(--plum);font-weight:700}
+.row output .feel{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:.8em;font-weight:700;color:#fff;vertical-align:1px}
+:root[data-theme="dark"] .row output .feel{color:#1E1A1B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .row output .feel{color:#1E1A1B}}
 .row output small{opacity:.7;font-weight:600}
 .why{font-size:.95rem;color:var(--soft);margin:2px 0 8px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;background:var(--bg);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--plum);border:4px solid var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.15);cursor:grab;transition:transform .15s}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--plum);border:4px solid var(--panel);cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--thumb,var(--plum));border:4px solid var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.15);cursor:grab;transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--thumb,var(--plum));border:4px solid var(--panel);cursor:grab}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -407,7 +410,35 @@ const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).va
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const toC = f => (f - 32) * 5 / 9;
 const fmt = f => `${f}°F <small>(${Math.round(toC(f))}°C)</small>`;
-["melt","cool","rew"].forEach(id => { const el = $("#" + id); const o = $("#" + id + "Out"); const u = () => o.innerHTML = fmt(el.value); el.addEventListener("input", u); u(); });
+/* Temperature colors: blue when cool, red when hot */
+const TSTOPS = {
+  light:[[68,[40,100,175]],[82,[60,120,185]],[90,[176,112,24]],[105,[196,82,26]],[140,[190,45,38]]],
+  dark:[[68,[122,170,232]],[82,[140,190,235]],[90,[240,190,90]],[105,[245,150,90]],[140,[240,110,100]]]
+};
+function isDark(){ const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function tempColor(f, alpha = 1){
+  const st = TSTOPS[isDark() ? "dark" : "light"];
+  f = clamp(f, st[0][0], st[st.length - 1][0]);
+  for (let i = 1; i < st.length; i++) if (f <= st[i][0]){
+    const [a, ca] = st[i - 1], [b, cb] = st[i], t = (f - a) / (b - a);
+    return `rgba(${ca.map((c, j) => Math.round(c + (cb[j] - c) * t)).join(",")},${alpha})`;
+  }
+}
+function feelWord(f){ return f >= 131 ? "scorching" : f >= 100 ? "hot" : f >= 86 ? "warm" : f >= 78 ? "cool" : "cold"; }
+const SLIDERS = ["melt","cool","rew"];
+function paintSlider(id){
+  const el = $("#" + id), o = $("#" + id + "Out"), v = +el.value, min = +el.min, max = +el.max;
+  const c = tempColor(v);
+  o.innerHTML = fmt(v) + `<span class="feel" style="background:${c}">${feelWord(v)}</span>`;
+  o.style.color = c;
+  el.style.setProperty("--thumb", c);
+  el.style.background = `linear-gradient(90deg, ${[0, .25, .5, .75, 1].map(k => `${tempColor(min + (max - min) * k, .55)} ${k * 100}%`).join(",")})`;
+}
+const paintAll = () => SLIDERS.forEach(paintSlider);
+SLIDERS.forEach(id => $("#" + id).addEventListener("input", () => paintSlider(id)));
+paintAll();
+document.querySelectorAll("[data-theme-choice]").forEach(b => b.addEventListener("click", () => setTimeout(paintAll, 0)));
+const _mq = matchMedia("(prefers-color-scheme: dark)"); if (_mq.addEventListener) _mq.addEventListener("change", paintAll);
 
 const MP = {II:23.3, III:25.5, IV:27.5, V:33.8, VI:36.3};
 const KIN = {II:2, III:1.5, IV:1.2, V:.6};
