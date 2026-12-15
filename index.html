@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Temper Lab</title>
+<meta name="claude:search" content="An interactive chocolate science lab where you temper a virtual dark chocolate bar by setting melt, cool and rewarm temperatures. The goal is a bar that is at least 80% Form V cocoa butter crystals, so it is glossy and snaps. It shows the crystals under a cartoon microscope, a temperature chart, challenges, collectible failed bars and the published research behind it. A playful food science explorable in soft pastel panels.">
 <meta name="description" content="An interactive chocolate science lab: temper a virtual bar, watch cocoa butter crystals form under a microscope, and learn why only Form V snaps.">
 <meta property="og:title" content="The Temper Lab">
 <meta property="og:description" content="Chocolate can crystallize six ways. Only one of them snaps. Temper a virtual bar and see the science.">
@@ -164,6 +165,42 @@ summary{cursor:pointer;font-weight:600}
 .drip .shine{fill:#fff;opacity:.12}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .drip path{fill:#6B3A26}}
 :root[data-theme="dark"] .drip path{fill:#6B3A26}
+/* ---- goal & guidance ---- */
+.mission{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:center;background:color-mix(in srgb,var(--plum) 9%,var(--panel));border:3px solid color-mix(in srgb,var(--plum) 30%,var(--line));border-radius:28px;padding:18px 22px;margin:0 0 26px;box-shadow:var(--shadow)}
+.mission h2{font-size:clamp(1.25rem,2.6vw,1.6rem);margin:0 0 2px;padding:0}
+.mission h2::after{display:none}
+.mission p{margin:0 0 10px;color:var(--soft)}
+.goal-hex{width:56px;height:56px}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;counter-reset:how}
+.how li{counter-increment:how;display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font-weight:700;font-size:.95rem}
+.how li::before{content:counter(how);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--plum);color:var(--panel);font-family:Fredoka,system-ui,sans-serif;font-size:.85rem}
+.best{text-align:center;min-width:110px;padding:10px 14px;border-radius:20px;background:var(--panel);border:2px solid var(--line)}
+.best b{display:block;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:2rem;line-height:1.1;color:var(--plum)}
+.best span{font-size:.88rem;color:var(--soft);font-weight:700}
+.best.won{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+@media (max-width:680px){.mission{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}.goal-hex{display:none}.best{display:flex;align-items:baseline;justify-content:center;gap:10px}}
+@media (max-width:520px){.stat b{font-size:1.15rem}.stat span{font-size:.82rem}}
+.opt{font-size:.8rem;font-weight:700;color:var(--soft);border:2px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.step{transition:background .25s,box-shadow .25s}
+.step.fix{background:color-mix(in srgb,var(--plum) 8%,transparent);box-shadow:0 0 0 3px var(--plum);border-radius:18px;padding:14px 12px;margin:8px -12px;border-top-color:transparent}
+.step.fix + .step{border-top-color:transparent}
+.fixtag{display:inline-block;margin:0 0 8px;background:var(--plum);color:var(--panel);font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 11px}
+.panel #go{position:sticky;bottom:16px;z-index:4;box-shadow:0 4px 0 var(--ink),0 0 0 14px var(--panel),0 16px 30px rgba(43,30,38,.2)}
+.panel #go:hover{box-shadow:0 6px 0 var(--ink),0 0 0 14px var(--panel),0 16px 30px rgba(43,30,38,.2)}
+.vmeter{margin:12px 0 4px}
+.vmeter .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.vmeter .top b{font-family:Fredoka,system-ui,sans-serif;font-size:1.5rem;color:var(--plum)}
+.vbar{position:relative;height:16px;border-radius:999px;background:var(--bg);margin:6px 0 4px}
+.vbar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--f5);transition:width .6s}
+.vbar.pass i{background:var(--gold)}
+.vbar em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.vmeter small{display:block;text-align:right;color:var(--soft);font-weight:700;font-size:.88rem}
+.next{margin:14px 0 4px;border-radius:20px;padding:14px 16px;background:var(--panel);border:2px dashed color-mix(in srgb,var(--plum) 45%,var(--line))}
+.next.ok{border-style:solid;border-color:var(--gold)}
+.next b{display:block;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:2px}
+.next p{margin:0 0 10px}
+.next .btn{padding:8px 16px;font-size:.95rem;box-shadow:0 3px 0 var(--ink)}
+@media (prefers-reduced-motion: reduce){.step,.vbar i{transition:none}}
 /* ---- tinted panels (light mode) ---- */
 :root[data-theme="light"] .tint-butter{--panel:#FAF4F0;--bg:#EFE5DE;--line:#E3D5CC}
 :root[data-theme="light"] .tint-lilac{--panel:#F6EEF8;--bg:#EADCEF;--line:#DCC8E4}
@@ -256,18 +293,28 @@ footer .bottom{background:#4A2618;color:#F3E6DC;padding:18px 20px calc(18px + en
   </div>
 </header>
 
+<section class="mission" aria-labelledby="goal-h">
+  <svg class="goal-hex" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L42 13.5 L42 34.5 L24 45 L6 34.5 L6 13.5Z" fill="var(--f5)"/><path d="M16 24.5 l5.5 5.5 L33 18.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>
+    <h2 id="goal-h">Your goal: a bar that’s at least 80% Form V</h2>
+    <p>Form V crystals are what make chocolate glossy and snappy. Get enough of them and the bar passes.</p>
+    <ol class="how"><li>Set the three temperatures</li><li>Press Temper it</li><li>Snap the bar to check</li></ol>
+  </div>
+  <div class="best" id="best"><b id="bestPct">–</b><span id="bestLbl">best so far</span></div>
+</section>
+
 <div class="layout">
   <section class="panel tint-butter" aria-labelledby="proc">
     <h2 id="proc">Your process</h2>
     <p class="hint">Dark chocolate. Each step is a temperature you aim for.</p>
 
-    <div class="step"><div class="num">1</div><div>
+    <div class="step" id="step1"><div class="num">1</div><div>
       <div class="row"><label for="melt">Melt it to</label><output id="meltOut"></output></div>
       <p class="why">Erase the crystals already in the chocolate.</p>
       <input type="range" id="melt" min="90" max="140" step="1" value="120">
     </div></div>
 
-    <div class="step"><div class="num">2</div><div>
+    <div class="step" id="step2"><div class="num">2</div><div>
       <div class="row"><label for="cool">Cool it to</label><output id="coolOut"></output></div>
       <p class="why">Get new crystals to start forming.</p>
       <input type="range" id="cool" min="68" max="94" step="1" value="80">
@@ -285,7 +332,7 @@ footer .bottom{background:#4A2618;color:#F3E6DC;padding:18px 20px calc(18px + en
       </div>
     </div></div>
 
-    <div class="step"><div class="num">3</div><div>
+    <div class="step" id="step3"><div class="num">3</div><div>
       <div class="row"><label for="rew">Rewarm it to</label><output id="rewOut"></output></div>
       <p class="why">Melt the wrong crystals and keep the right ones.</p>
       <input type="range" id="rew" min="76" max="98" step="1" value="89">
@@ -297,8 +344,8 @@ footer .bottom{background:#4A2618;color:#F3E6DC;padding:18px 20px calc(18px + en
       </div>
     </div></div>
 
-    <div class="step"><div class="num">4</div><div>
-      <span class="lab" style="font-weight:600">Kitchen conditions</span>
+    <div class="step" id="step4"><div class="num">4</div><div>
+      <span class="lab" style="font-weight:600">Kitchen conditions</span> <span class="opt">optional</span>
       <p class="sub" style="margin-top:6px">Store the finished bar</p>
       <div class="seg">
         <label><input type="radio" name="store" value="cool" checked><span>Cool pantry, 65°F</span></label>
@@ -844,10 +891,63 @@ function renderSide(){
   $("#boxCount").textContent = `${found.size} of ${BOX.length} specimens collected`;
 }
 
+/* ---------- Diagnosis: which step to change ---------- */
+const STEP_NAMES = {1:"melt", 2:"cool", 3:"rewarm", 4:"kitchen"};
+function diagnose(r){
+  const [s1, s2, s3] = r.stages;
+  const unstable = ["II","III","IV"].filter(k => s3[k] > .01);
+  switch (r.key){
+    case "glossy": return null;
+    case "seized": return {step:4, title:"Keep water out", msg:"Even a few drops of water make the sugar clump. Uncheck the dripping spoon and try again."};
+    case "scorched": return {step:1, title:"Melt it cooler", msg:`At ${r.melt}°F the cocoa solids burn. Dark chocolate only needs about 113–122°F to melt fully.`};
+    case "ghost": return {step:1, title:"Melt it hotter", msg:`At ${r.melt}°F the old crystals never fully melted, and they took over the bar. Melt to at least 113°F to erase them.`};
+    case "thick": return {step:3, title:"Pour sooner", msg:"While you waited, crystals kept growing until the chocolate turned to sludge. Pour right after rewarming."};
+    case "lost": return {step:3, title:"Rewarm it less", msg:`Form V melts at 93°F, so rewarming to ${r.rew}°F erased your good seed crystals. Aim for 88–90°F.`};
+  }
+  if (unstable.length) return {step:3, title:"Rewarm it a little more", msg:`At ${r.rew}°F, unstable Form ${unstable.join(" and ")} crystals survived and copied themselves. Rewarm to 88–90°F to melt them.`};
+  if (r.cool >= 84 && r.method !== "seed") return {step:2, title:"Cool it lower", msg:`At ${r.cool}°F almost no crystals formed, so there were too few Form V seeds. Cool to about 80–82°F, or add chopped tempered chocolate.`};
+  if (r.stir === "none") return {step:2, title:"Stir more while cooling", msg:"Without stirring, crystals form slowly and unevenly. Stir now and then, or spread it on marble."};
+  return {step:2, title:"Get more Form V seeds", msg:"There weren’t quite enough Form V crystals to seed the bar. Try cooling to about 80°F on marble, then rewarming to 88–90°F."};
+}
+function clearFix(){
+  document.querySelectorAll(".step.fix").forEach(el => el.classList.remove("fix"));
+  document.querySelectorAll(".fixtag").forEach(el => el.remove());
+}
+function markFix(n){
+  clearFix();
+  const st = $("#step" + n); if (!st) return;
+  st.classList.add("fix");
+  st.children[1].insertAdjacentHTML("afterbegin", '<span class="fixtag">Try changing this</span>');
+}
+function goToStep(n){
+  const st = $("#step" + n); if (!st) return;
+  st.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  const f = st.querySelector("input"); if (f) setTimeout(() => f.focus({preventScroll:true}), reduce ? 0 : 450);
+}
+let bestV = 0, wonGoal = false;
+try { bestV = +localStorage.getItem("temperBestV") || 0; wonGoal = localStorage.getItem("temperWon") === "1"; } catch(e){}
+function renderBest(){
+  $("#bestPct").textContent = bestV ? Math.round(bestV * 100) + "%" : "–";
+  $("#bestLbl").textContent = wonGoal ? "goal reached" : "best so far";
+  $("#best").classList.toggle("won", wonGoal);
+}
+
 /* ---------- Verdict ---------- */
 function verdict(r, extra){
   const o = OUT[r.key];
-  $("#verdict").innerHTML = `<p class="name">${o.name}${extra.isNew ? " <span class=\"badge\">new!</span>" : ""}</p><p>${o.text}</p>
+  const ruined = r.key === "seized" || r.key === "scorched";
+  const pct = Math.round(r.Vf * 100), pass = r.key === "glossy";
+  const meter = ruined ? "" : `<div class="vmeter"><div class="top"><span>Form V crystals</span><b>${pct}%</b></div><div class="vbar${pass ? " pass" : ""}" role="img" aria-label="${pct}% Form V, goal 80%"><i style="width:${pct}%"></i><em style="left:80%"></em></div><small>Goal: 80%${pass ? ", passed" : pct >= 80 ? ", but something else went wrong" : ""}</small></div>`;
+  const d = diagnose(r);
+  const next = d
+    ? `<div class="next"><b>Try next: ${d.title}</b><p>${d.msg}</p><button class="btn" type="button" data-go-step="${d.step}">Go to step ${d.step}</button></div>`
+    : `<div class="next ok"><b>You did it!</b><p>Snap it to hear the crack, fast-forward to see if it lasts, or take on the challenges below.</p><button class="btn" type="button" data-go-ch>See the challenges</button></div>`;
+  if (d) markFix(d.step); else clearFix();
+  if (!ruined && r.Vf > bestV){ bestV = r.Vf; }
+  if (pass) wonGoal = true;
+  try { localStorage.setItem("temperBestV", String(bestV)); if (wonGoal) localStorage.setItem("temperWon", "1"); } catch(e){}
+  renderBest();
+  $("#verdict").innerHTML = `<p class="name">${o.name}${extra.isNew ? " <span class=\"badge\">new!</span>" : ""}</p>${meter}<p>${o.text}</p>${next}
     ${extra.pred ? `<p class="meta">${extra.pred}</p>` : ""}${extra.ch.length ? `<p class="meta">Challenge complete: ${extra.ch.join(", ")}</p>` : ""}
     <div class="stats"><div class="stat"><b>${r.gloss}</b><span>shine, out of 100</span></div><div class="stat"><b>${r.snap}</b><span>snap, out of 100</span></div><div class="stat"><b>${r.meltFeel}</b><span>where it melts</span></div></div>`;
 }
@@ -871,7 +971,9 @@ $("#go").onclick = () => {
   current = r;
   ["#go","#snapBtn","#ffBtn"].forEach(s => $(s).disabled = true);
   $("#verdict").innerHTML = `<p class="empty">Tempering…</p>`;
-  if (matchMedia("(max-width: 880px)").matches) document.querySelector(".stage").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  clearFix();
+  { const bw = document.querySelector(".bar-wrap").getBoundingClientRect();
+    if (bw.top < 0 || bw.bottom > innerHeight) document.querySelector(".stage").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); }
   const dur = reduce ? 1 : 6000, t0 = performance.now();
   const P = path(r), tmax = P.pts[P.pts.length - 1][0];
   const fr = P.marks.map(t => t / tmax);
@@ -935,6 +1037,12 @@ $("#ffBtn").onclick = () => {
 };
 
 document.querySelectorAll('.seg input, #water').forEach(i => i.addEventListener("change", () => SFX.pop()));
+$("#verdict").addEventListener("click", e => {
+  const b = e.target.closest("[data-go-step]"); if (b) goToStep(+b.dataset.goStep);
+  if (e.target.closest("[data-go-ch]")) document.querySelector("#challenges").closest("section").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+});
+[1,2,3,4].forEach(n => $("#step" + n).addEventListener("input", () => { if ($("#step" + n).classList.contains("fix")) clearFix(); }));
+renderBest();
 const sb = $("#soundBtn");
 const syncSound = () => { sb.textContent = soundOn ? "🔊" : "🔇"; sb.setAttribute("aria-pressed", String(soundOn)); sb.title = soundOn ? "Sound on" : "Sound off"; };
 sb.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("temperSound", soundOn ? "on" : "off"); } catch(e){} syncSound(); if (soundOn) SFX.pop(); };
@@ -994,6 +1102,7 @@ function renderResearch(){
   document.querySelectorAll(".paper .try").forEach(b => b.onclick = () => applyPreset(PAPERS[+b.dataset.i].try.set));
 }
 function applyPreset(c){
+  clearFix();
   [["melt",c.melt],["cool",c.cool],["rew",c.rew]].forEach(([id, v]) => { const el = $("#" + id); el.value = v; el.dispatchEvent(new Event("input")); });
   [["method",c.method],["stir",c.stir],["wait",c.wait],["store",c.store]].forEach(([n, v]) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; });
   $("#water").checked = !!c.water;
